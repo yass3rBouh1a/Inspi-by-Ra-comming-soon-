@@ -1,0 +1,6 @@
+{
+  "name": "Inspiration by RA — Décoration, Design d'Intérieur, Ameublement",
+  "description": "3 propositions artistiques de homepage one-page pour Inspiration by RA : agence haut de gamme de décoration, design d'intérieur et ameublement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
