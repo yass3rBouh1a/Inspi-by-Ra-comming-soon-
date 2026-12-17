@@ -15,6 +15,8 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
   const sectionRef = useRef<HTMLElement>(null);
   const activeIndexRef = useRef(0);
   const wheelLockRef = useRef(false);
+  const wheelDeltaRef = useRef(0);
+  const wheelIdleTimerRef = useRef<number | null>(null);
 
   activeIndexRef.current = activeHoverIndex;
 
@@ -31,27 +33,47 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
     const section = sectionRef.current;
     if (!section || proposal !== 'editorial') return;
 
+    const WHEEL_THRESHOLD = 90;
+    const WHEEL_COOLDOWN_MS = 450;
+
     const onWheel = (e: WheelEvent) => {
       if (window.innerWidth < 1024) return;
       const idx = activeIndexRef.current;
+      const movingDown = e.deltaY > 0 && idx < SERVICES.length - 1;
+      const movingUp = e.deltaY < 0 && idx > 0;
 
-      if (e.deltaY > 0 && idx < SERVICES.length - 1) {
-        e.preventDefault();
-        if (wheelLockRef.current) return;
+      if (!movingDown && !movingUp) {
+        wheelDeltaRef.current = 0;
+        return;
+      }
+
+      e.preventDefault();
+      if (wheelLockRef.current) return;
+
+      // Reset accumulator if direction changed
+      if ((wheelDeltaRef.current > 0 && e.deltaY < 0) || (wheelDeltaRef.current < 0 && e.deltaY > 0)) {
+        wheelDeltaRef.current = 0;
+      }
+      wheelDeltaRef.current += e.deltaY;
+
+      if (wheelIdleTimerRef.current) window.clearTimeout(wheelIdleTimerRef.current);
+      wheelIdleTimerRef.current = window.setTimeout(() => {
+        wheelDeltaRef.current = 0;
+      }, 250);
+
+      if (Math.abs(wheelDeltaRef.current) >= WHEEL_THRESHOLD) {
+        wheelDeltaRef.current = 0;
         wheelLockRef.current = true;
-        focusService(idx + 1);
-        window.setTimeout(() => { wheelLockRef.current = false; }, 220);
-      } else if (e.deltaY < 0 && idx > 0) {
-        e.preventDefault();
-        if (wheelLockRef.current) return;
-        wheelLockRef.current = true;
-        focusService(idx - 1);
-        window.setTimeout(() => { wheelLockRef.current = false; }, 220);
+        focusService(movingDown ? idx + 1 : idx - 1);
+        window.setTimeout(() => { wheelLockRef.current = false; }, WHEEL_COOLDOWN_MS);
       }
     };
 
     section.addEventListener('wheel', onWheel, { passive: false });
-    return () => section.removeEventListener('wheel', onWheel);
+    return () => {
+      section.removeEventListener('wheel', onWheel);
+      if (wheelIdleTimerRef.current) window.clearTimeout(wheelIdleTimerRef.current);
+    };
   }, [proposal]);
 
   const rollServices = (direction: 'up' | 'down') => {

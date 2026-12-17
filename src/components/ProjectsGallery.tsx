@@ -18,6 +18,8 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
   const sectionRef = useRef<HTMLElement>(null);
   const activeIndexRef = useRef(0);
   const wheelLockRef = useRef(false);
+  const wheelDeltaRef = useRef(0);
+  const wheelIdleTimerRef = useRef<number | null>(null);
 
   activeIndexRef.current = activeProjectIndex;
 
@@ -26,33 +28,49 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
     const section = sectionRef.current;
     if (!section || proposal !== 'editorial') return;
 
+    const WHEEL_THRESHOLD = 90;
+    const WHEEL_COOLDOWN_MS = 450;
+
     const onWheel = (e: WheelEvent) => {
       if (window.innerWidth < 1024) return;
       const idx = activeIndexRef.current;
+      const movingDown = e.deltaY > 0 && idx < PROJECTS.length - 1;
+      const movingUp = e.deltaY < 0 && idx > 0;
 
-      if (e.deltaY > 0 && idx < PROJECTS.length - 1) {
-        e.preventDefault();
-        if (wheelLockRef.current) return;
+      if (!movingDown && !movingUp) {
+        wheelDeltaRef.current = 0;
+        return;
+      }
+
+      e.preventDefault();
+      if (wheelLockRef.current) return;
+
+      if ((wheelDeltaRef.current > 0 && e.deltaY < 0) || (wheelDeltaRef.current < 0 && e.deltaY > 0)) {
+        wheelDeltaRef.current = 0;
+      }
+      wheelDeltaRef.current += e.deltaY;
+
+      if (wheelIdleTimerRef.current) window.clearTimeout(wheelIdleTimerRef.current);
+      wheelIdleTimerRef.current = window.setTimeout(() => {
+        wheelDeltaRef.current = 0;
+      }, 250);
+
+      if (Math.abs(wheelDeltaRef.current) >= WHEEL_THRESHOLD) {
+        wheelDeltaRef.current = 0;
         wheelLockRef.current = true;
-        const next = idx + 1;
-        setActiveProjectIndex(next);
-        const card = scrollContainerRef.current?.children[next] as HTMLElement | undefined;
+        const target = movingDown ? idx + 1 : idx - 1;
+        setActiveProjectIndex(target);
+        const card = scrollContainerRef.current?.children[target] as HTMLElement | undefined;
         card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-        window.setTimeout(() => { wheelLockRef.current = false; }, 240);
-      } else if (e.deltaY < 0 && idx > 0) {
-        e.preventDefault();
-        if (wheelLockRef.current) return;
-        wheelLockRef.current = true;
-        const prev = idx - 1;
-        setActiveProjectIndex(prev);
-        const card = scrollContainerRef.current?.children[prev] as HTMLElement | undefined;
-        card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-        window.setTimeout(() => { wheelLockRef.current = false; }, 240);
+        window.setTimeout(() => { wheelLockRef.current = false; }, WHEEL_COOLDOWN_MS);
       }
     };
 
     section.addEventListener('wheel', onWheel, { passive: false });
-    return () => section.removeEventListener('wheel', onWheel);
+    return () => {
+      section.removeEventListener('wheel', onWheel);
+      if (wheelIdleTimerRef.current) window.clearTimeout(wheelIdleTimerRef.current);
+    };
   }, [proposal]);
 
   const activeProject = PROJECTS[activeProjectIndex];
