@@ -297,7 +297,7 @@ export const Hero: React.FC<HeroProps> = ({ proposal, onExploreClick, onQuoteCli
       {/* Coordinates indicator (Bottom center / scroll prompt) */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden lg:flex flex-col items-center text-white/60 hover:text-white transition-colors cursor-pointer" onClick={onExploreClick}>
         <span className="text-[10px] uppercase tracking-[0.3em] mb-2 font-mono">
-          48°52'03"N · 02°19'46"E
+          30°25'36"N · 09°35'53"O
         </span>
         <motion.div
           animate={{ y: [0, 5, 0] }}

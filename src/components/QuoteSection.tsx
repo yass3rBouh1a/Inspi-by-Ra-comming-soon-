@@ -151,7 +151,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Ex. Alexandre de Montcalm"
+                      placeholder="Ex. Salma El Idrissi"
                       className={styles.input}
                     />
                   </div>
@@ -166,7 +166,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="alexandre@domaine.com"
+                      placeholder="salma@domaine.ma"
                       className={styles.input}
                     />
                   </div>
