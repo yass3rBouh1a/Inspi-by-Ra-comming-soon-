@@ -23,7 +23,7 @@ export const About: React.FC<AboutProps> = ({ proposal }) => {
               02 — Notre Philosophie
             </span>
             <span className="font-serif-luxury text-xs sm:text-sm italic text-neutral-500">
-              Maison fondée en {AGENCY_INFO.yearFounded}
+              Maison 100% Marocaine
             </span>
           </div>
 
