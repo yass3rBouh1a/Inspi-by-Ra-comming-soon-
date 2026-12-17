@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ProposalId, ServiceItem } from '../types';
 import { SERVICES } from '../data/agencyData';
 import { motion, AnimatePresence } from 'motion/react';
@@ -12,6 +12,29 @@ interface ServicesProps {
 export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService }) => {
   const [activeHoverIndex, setActiveHoverIndex] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Garde le scroll dans la liste tant que tous les éléments ne sont pas passés
+  useEffect(() => {
+    const section = sectionRef.current;
+    const list = listRef.current;
+    if (!section || !list || proposal !== 'editorial') return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (window.innerWidth < 1024) return;
+      const { scrollTop, scrollHeight, clientHeight } = list;
+      const atTop = scrollTop <= 2;
+      const atBottom = scrollTop + clientHeight >= scrollHeight - 2;
+
+      if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) {
+        e.preventDefault();
+        list.scrollTop += e.deltaY;
+      }
+    };
+
+    section.addEventListener('wheel', onWheel, { passive: false });
+    return () => section.removeEventListener('wheel', onWheel);
+  }, [proposal]);
 
   const rollServices = (direction: 'up' | 'down') => {
     const nextIndex =
@@ -45,6 +68,7 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
   if (proposal === 'editorial') {
     return (
       <section
+        ref={sectionRef}
         id="services"
         aria-label="Prestations et expertises de l'Atelier"
         className="min-h-screen flex flex-col justify-center py-20 lg:py-16 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80"
@@ -96,7 +120,7 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
               <div
                 ref={listRef}
                 onScroll={handleListScroll}
-                className="max-h-[400px] overflow-y-auto pr-2 divide-y divide-neutral-200 scroll-smooth snap-y snap-proximity hide-scrollbar"
+                className="max-h-[400px] overflow-y-auto overscroll-contain pr-2 divide-y divide-neutral-200 scroll-smooth snap-y snap-proximity hide-scrollbar"
               >
                 {SERVICES.map((service, index) => {
                   const isActive = activeHoverIndex === index;
@@ -105,8 +129,10 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
                       key={service.number}
                       onMouseEnter={() => setActiveHoverIndex(index)}
                       onClick={() => setActiveHoverIndex(index)}
-                      className={`py-5 group cursor-pointer transition-all duration-300 snap-start ${
-                        isActive ? 'opacity-100' : 'opacity-65 hover:opacity-100'
+                      className={`py-5 pr-3 group cursor-pointer transition-all duration-300 snap-start border-l-2 ${
+                        isActive
+                          ? 'opacity-100 bg-neutral-100/80 border-neutral-900 pl-4'
+                          : 'opacity-40 hover:opacity-100 border-transparent pl-2 hover:bg-neutral-100/40'
                       }`}
                     >
                       <div className="flex items-baseline justify-between mb-1.5">
