@@ -69,9 +69,24 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
       }
     };
 
+    const onSectionStep = (e: Event) => {
+      const custom = e as CustomEvent<{ section: string; direction: 1 | -1 }>;
+      if (custom.detail?.section !== 'services') return;
+      const idx = activeIndexRef.current;
+      if (custom.detail.direction === 1 && idx < SERVICES.length - 1) {
+        e.preventDefault();
+        focusService(idx + 1);
+      } else if (custom.detail.direction === -1 && idx > 0) {
+        e.preventDefault();
+        focusService(idx - 1);
+      }
+    };
+
     section.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('section-step', onSectionStep);
     return () => {
       section.removeEventListener('wheel', onWheel);
+      window.removeEventListener('section-step', onSectionStep);
       if (wheelIdleTimerRef.current) window.clearTimeout(wheelIdleTimerRef.current);
     };
   }, [proposal]);

@@ -66,9 +66,30 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
       }
     };
 
+    const onSectionStep = (e: Event) => {
+      const custom = e as CustomEvent<{ section: string; direction: 1 | -1 }>;
+      if (custom.detail?.section !== 'projects') return;
+      const idx = activeIndexRef.current;
+      if (custom.detail.direction === 1 && idx < PROJECTS.length - 1) {
+        e.preventDefault();
+        const target = idx + 1;
+        setActiveProjectIndex(target);
+        const card = scrollContainerRef.current?.children[target] as HTMLElement | undefined;
+        card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      } else if (custom.detail.direction === -1 && idx > 0) {
+        e.preventDefault();
+        const target = idx - 1;
+        setActiveProjectIndex(target);
+        const card = scrollContainerRef.current?.children[target] as HTMLElement | undefined;
+        card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      }
+    };
+
     section.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('section-step', onSectionStep);
     return () => {
       section.removeEventListener('wheel', onWheel);
+      window.removeEventListener('section-step', onSectionStep);
       if (wheelIdleTimerRef.current) window.clearTimeout(wheelIdleTimerRef.current);
     };
   }, [proposal]);
