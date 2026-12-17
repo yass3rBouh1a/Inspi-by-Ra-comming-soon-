@@ -44,13 +44,7 @@ html {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-snap-type: y proximity;
-}
-
-@media (min-width: 1024px) {
-  html {
-    scroll-snap-type: y mandatory;
-  }
+  scroll-snap-type: y mandatory;
 }
 
 @keyframes brand-seal-spin {

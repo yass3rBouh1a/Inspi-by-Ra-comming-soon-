@@ -37,7 +37,6 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
     const WHEEL_COOLDOWN_MS = 450;
 
     const onWheel = (e: WheelEvent) => {
-      if (window.innerWidth < 1024) return;
       const idx = activeIndexRef.current;
       const movingDown = e.deltaY > 0 && idx < SERVICES.length - 1;
       const movingUp = e.deltaY < 0 && idx > 0;
@@ -82,10 +81,37 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
       }
     };
 
+    let touchStartY = 0;
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const dy = touchStartY - e.touches[0].clientY;
+      const idx = activeIndexRef.current;
+      if ((dy > 8 && idx < SERVICES.length - 1) || (dy < -8 && idx > 0)) {
+        e.preventDefault();
+      }
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      const idx = activeIndexRef.current;
+      if (dy > 36 && idx < SERVICES.length - 1) {
+        focusService(idx + 1);
+      } else if (dy < -36 && idx > 0) {
+        focusService(idx - 1);
+      }
+    };
+
     section.addEventListener('wheel', onWheel, { passive: false });
+    section.addEventListener('touchstart', onTouchStart, { passive: true });
+    section.addEventListener('touchmove', onTouchMove, { passive: false });
+    section.addEventListener('touchend', onTouchEnd, { passive: true });
     window.addEventListener('section-step', onSectionStep);
     return () => {
       section.removeEventListener('wheel', onWheel);
+      section.removeEventListener('touchstart', onTouchStart);
+      section.removeEventListener('touchmove', onTouchMove);
+      section.removeEventListener('touchend', onTouchEnd);
       window.removeEventListener('section-step', onSectionStep);
       if (wheelIdleTimerRef.current) window.clearTimeout(wheelIdleTimerRef.current);
     };
@@ -106,7 +132,7 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
         ref={sectionRef}
         id="services"
         aria-label="Prestations et expertises de l'Atelier"
-        className="min-h-screen lg:h-screen snap-start snap-always flex flex-col justify-center pt-20 pb-8 lg:pt-20 lg:pb-8 overflow-hidden bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80"
+        className="h-screen snap-start snap-always flex flex-col justify-center pt-16 pb-4 lg:pt-20 lg:pb-8 overflow-hidden bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80"
       >
         <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 lg:px-16">
           {/* Header */}

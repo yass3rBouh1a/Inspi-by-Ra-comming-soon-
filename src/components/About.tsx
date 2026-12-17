@@ -14,34 +14,34 @@ export const About: React.FC<AboutProps> = ({ proposal }) => {
       <section
         id="about"
         aria-label="À propos du studio"
-        className="relative min-h-screen lg:h-screen snap-start snap-always flex flex-col justify-center pt-20 pb-8 lg:pt-20 lg:pb-8 overflow-hidden bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/60"
+        className="relative h-screen snap-start snap-always flex flex-col justify-center pt-16 pb-4 lg:pt-20 lg:pb-8 overflow-hidden bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/60"
       >
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 lg:px-16">
+        <div className="max-w-7xl mx-auto w-full px-5 sm:px-12 lg:px-16">
           {/* Header Tag / Micro-metadata */}
-          <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-4 lg:mb-5">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500">
+          <div className="flex items-center justify-between border-b border-neutral-200 pb-2 mb-3 lg:pb-3 lg:mb-5">
+            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.25em] text-neutral-500">
               02 — Notre Philosophie
             </span>
-            <span className="font-serif-luxury text-sm italic text-neutral-500">
+            <span className="font-serif-luxury text-xs sm:text-sm italic text-neutral-500">
               Maison fondée en {AGENCY_INFO.yearFounded}
             </span>
           </div>
 
           {/* Large Manifesto Statement */}
-          <div className="max-w-5xl mb-5 lg:mb-6">
-            <h2 className="font-serif-luxury text-2xl sm:text-3xl lg:text-[2rem] xl:text-4xl font-light leading-[1.18] tracking-tight text-neutral-900">
+          <div className="max-w-5xl mb-3 lg:mb-6">
+            <h2 className="font-serif-luxury text-xl sm:text-3xl lg:text-[2rem] xl:text-4xl font-light leading-[1.18] tracking-tight text-neutral-900">
               {AGENCY_INFO.manifesto.editorial}
             </h2>
           </div>
 
           {/* Editorial Double Layout: Image + Short Presentation */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end">
             <div className="lg:col-span-7">
               <div className="relative overflow-hidden bg-neutral-100 group">
                 <img
                   src={ABOUT_IMAGE}
                   alt="Demeure contemporaine par Inspiration by RA"
-                  className="w-full h-[240px] sm:h-[300px] lg:h-[42vh] max-h-[400px] object-cover object-center filter grayscale-[20%] transition-transform duration-700 ease-out group-hover:scale-103"
+                  className="w-full h-[170px] sm:h-[260px] lg:h-[42vh] max-h-[400px] object-cover object-center filter grayscale-[20%] transition-transform duration-700 ease-out group-hover:scale-103"
                   loading="lazy"
                 />
                 <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 text-[10px] uppercase font-mono tracking-widest text-neutral-800">
@@ -74,7 +74,7 @@ export const About: React.FC<AboutProps> = ({ proposal }) => {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-neutral-200 space-y-1.5">
+              <div className="pt-2 border-t border-neutral-200 space-y-1 hidden sm:block">
                 <div className="flex items-center justify-between text-xs font-mono text-neutral-600">
                   <span>DISCIPLINES</span>
                   <span className="text-neutral-900 font-sans">Décoration · Intérieur · Mobilier</span>

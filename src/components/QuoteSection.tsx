@@ -85,11 +85,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
     <section
       id="quote"
       aria-label="Demande de devis et contact"
-      className={`min-h-screen lg:h-screen snap-start snap-always flex flex-col justify-start lg:justify-center pt-20 pb-6 lg:pt-20 lg:pb-6 overflow-hidden ${styles.sectionBg}`}
+      className={`h-screen snap-start snap-always flex flex-col justify-center pt-16 pb-4 lg:pt-20 lg:pb-6 overflow-hidden ${styles.sectionBg}`}
     >
-      <div className="max-w-5xl mx-auto w-full px-6 sm:px-12">
+      <div className="max-w-5xl mx-auto w-full px-5 sm:px-12">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-5">
+        <div className="text-center max-w-2xl mx-auto mb-3 sm:mb-5">
           <span className={`${styles.subtitleFont} block mb-1.5`}>
             05 — Donnons vie à vos envies
           </span>
@@ -138,9 +138,9 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-3">
+              <form onSubmit={handleSubmit} className="space-y-2 sm:space-y-3">
                 {/* Row 1: Nom & Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
                   <div>
                     <label htmlFor="quote-name" className={styles.label}>
                       Nom et prénom *
@@ -173,7 +173,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 </div>
 
                 {/* Row 2: Téléphone & Type de projet */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
                   <div>
                     <label htmlFor="quote-phone" className={styles.label}>
                       Téléphone *

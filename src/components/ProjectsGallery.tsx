@@ -32,7 +32,6 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
     const WHEEL_COOLDOWN_MS = 450;
 
     const onWheel = (e: WheelEvent) => {
-      if (window.innerWidth < 1024) return;
       const idx = activeIndexRef.current;
       const movingDown = e.deltaY > 0 && idx < PROJECTS.length - 1;
       const movingUp = e.deltaY < 0 && idx > 0;
@@ -85,10 +84,43 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
       }
     };
 
+    let touchStartY = 0;
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const dy = touchStartY - e.touches[0].clientY;
+      const idx = activeIndexRef.current;
+      if ((dy > 8 && idx < PROJECTS.length - 1) || (dy < -8 && idx > 0)) {
+        e.preventDefault();
+      }
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      const idx = activeIndexRef.current;
+      if (dy > 36 && idx < PROJECTS.length - 1) {
+        const target = idx + 1;
+        setActiveProjectIndex(target);
+        const card = scrollContainerRef.current?.children[target] as HTMLElement | undefined;
+        card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      } else if (dy < -36 && idx > 0) {
+        const target = idx - 1;
+        setActiveProjectIndex(target);
+        const card = scrollContainerRef.current?.children[target] as HTMLElement | undefined;
+        card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      }
+    };
+
     section.addEventListener('wheel', onWheel, { passive: false });
+    section.addEventListener('touchstart', onTouchStart, { passive: true });
+    section.addEventListener('touchmove', onTouchMove, { passive: false });
+    section.addEventListener('touchend', onTouchEnd, { passive: true });
     window.addEventListener('section-step', onSectionStep);
     return () => {
       section.removeEventListener('wheel', onWheel);
+      section.removeEventListener('touchstart', onTouchStart);
+      section.removeEventListener('touchmove', onTouchMove);
+      section.removeEventListener('touchend', onTouchEnd);
       window.removeEventListener('section-step', onSectionStep);
       if (wheelIdleTimerRef.current) window.clearTimeout(wheelIdleTimerRef.current);
     };
@@ -118,7 +150,7 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
         ref={sectionRef}
         id="projects"
         aria-label="Galerie des projets de l'Atelier"
-        className="min-h-screen lg:h-screen snap-start snap-always flex flex-col justify-center pt-20 pb-6 lg:pt-20 lg:pb-6 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80 overflow-hidden"
+        className="h-screen snap-start snap-always flex flex-col justify-center pt-16 pb-4 lg:pt-20 lg:pb-6 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80 overflow-hidden"
       >
         <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 lg:px-16">
           {/* Section Header */}
@@ -175,7 +207,7 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
                   <img
                     src={activeProject.image}
                     alt={activeProject.title}
-                    className="w-full h-[260px] sm:h-[340px] lg:h-[60vh] max-h-[540px] object-cover object-center group-hover:scale-103 transition-transform duration-700 ease-out"
+                    className="w-full h-[190px] sm:h-[260px] lg:h-[60vh] max-h-[540px] object-cover object-center group-hover:scale-103 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/95 text-neutral-900 px-5 py-2.5 text-xs font-mono uppercase tracking-widest flex items-center gap-2 shadow-lg">
