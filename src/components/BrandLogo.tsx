@@ -25,15 +25,17 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   
   // Official colors from page 5 of Brand Guidelines
   const charcoalGreen = '#494E4A';
+  const warmTaupe = '#896F4C';
   const offWhite = '#FAFAF8';
 
   const textColor = isLight ? offWhite : charcoalGreen;
   const taglineColor = isLight ? '#DDD9D2' : '#494E4A';
+  const signatureColor = isLight ? '#C9AD88' : warmTaupe;
 
   // Responsive scale multipliers
   const scale = size === 'sm' ? 0.8 : size === 'lg' ? 1.3 : size === 'xl' ? 1.6 : 1;
-  const width = Math.round(230 * scale);
-  const height = withTagline ? Math.round(62 * scale) : Math.round(48 * scale);
+  const width = Math.round(240 * scale);
+  const height = withTagline ? Math.round(70 * scale) : Math.round(52 * scale);
 
   return (
     <div
@@ -42,7 +44,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       aria-label="Inspiration by RA — décoration, design d'intérieur, ameublement"
     >
       <svg
-        viewBox="0 0 240 68"
+        viewBox="0 0 245 72"
         width={width}
         height={height}
         className="w-auto h-full overflow-visible"
@@ -53,7 +55,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           {/* "Inspiration" in Vibes font with fallback */}
           <text
             x="2"
-            y="35"
+            y="36"
             fill={textColor}
             fontFamily="'Vibes', 'Cormorant Garamond', 'Cinzel', serif"
             fontSize="43"
@@ -68,19 +70,32 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         {/* Subtitle / Baseline: "décoration, design d'intérieur, ameublement" in Poppins */}
         {withTagline && (
           <text
-            x="3"
-            y="54"
+            x="2"
+            y="50"
             fill={taglineColor}
             fontFamily="'Poppins', sans-serif"
-            fontSize="8.5"
+            fontSize="7.2"
             fontWeight="400"
-            letterSpacing="0.015em"
+            letterSpacing="0.01em"
             opacity="0.95"
             style={{ textRendering: 'geometricPrecision' }}
           >
             décoration, design d'intérieur, ameublement
           </text>
         )}
+
+        {/* Cursive Signature "by RA" in Warm Taupe (#896F4C) */}
+        <text
+          x="166"
+          y="60"
+          fill={signatureColor}
+          fontFamily="'Alex Brush', 'Marck Script', cursive"
+          fontSize="30"
+          fontWeight="400"
+          style={{ textRendering: 'geometricPrecision' }}
+        >
+          by RA
+        </text>
       </svg>
     </div>
   );
