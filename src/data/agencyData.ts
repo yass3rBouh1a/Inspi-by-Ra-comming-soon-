@@ -7,20 +7,6 @@ export const PROPOSALS: ProposalInfo[] = [
     tagline: 'Inspirée des revues d\'architecture & portfolios de studios d\'exception',
     description: 'Fond blanc cassé, noir profond, typographie serif de caractère, galerie horizontale et grand espace négatif.',
     badge: 'Direction 01 · Editorial'
-  },
-  {
-    id: 'art-object',
-    name: 'Proposition 02 — Art Object',
-    tagline: 'Expérience contemporaine, typographie monumentale & asymétrie',
-    description: 'Fond sombre architectural, numérotation sculpturale, images flottantes et apparitions au survol.',
-    badge: 'Direction 02 · Avant-Garde'
-  },
-  {
-    id: 'quiet-luxury',
-    name: 'Proposition 03 — Quiet Luxury',
-    tagline: 'Sobriété intemporelle, nuances sable & matières nobles',
-    description: 'Palette minérale (ivoire, beige travertine, bronze), rythme posé, élégance discrète et équilibre absolu.',
-    badge: 'Direction 03 · Intemporel'
   }
 ];
 
