@@ -184,7 +184,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+33 6 00 00 00 00"
+                      placeholder="+212 6 00 00 00 00"
                       className={styles.input}
                     />
                   </div>
