@@ -2,7 +2,7 @@ import React from 'react';
 
 interface BrandLogoProps {
   variant?: 'dark' | 'light' | 'taupe';
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   withTagline?: boolean;
   className?: string;
 }
@@ -33,7 +33,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const signatureColor = isLight ? '#C9AD88' : warmTaupe;
 
   // Responsive scale multipliers
-  const scale = size === 'sm' ? 0.8 : size === 'lg' ? 1.3 : size === 'xl' ? 1.6 : 1;
+  const scale = size === 'xs' ? 0.65 : size === 'sm' ? 0.8 : size === 'lg' ? 1.3 : size === 'xl' ? 1.6 : 1;
   const width = Math.round(240 * scale);
   const height = withTagline ? Math.round(70 * scale) : Math.round(52 * scale);
 

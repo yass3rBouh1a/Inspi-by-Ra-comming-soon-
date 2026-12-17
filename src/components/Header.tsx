@@ -35,13 +35,13 @@ export const Header: React.FC<HeaderProps> = ({ proposal, onOpenQuoteModal }) =>
       case 'editorial':
         return {
           container: isScrolled
-            ? 'bg-[#FAFAF8]/95 backdrop-blur-md border-b border-[#494E4A]/10 text-[#494E4A] shadow-[0_4px_20px_-10px_rgba(73,78,74,0.08)] py-3'
-            : 'bg-transparent text-white py-5',
+            ? 'bg-[#FAFAF8]/95 backdrop-blur-md border-b border-[#494E4A]/10 text-[#494E4A] shadow-[0_4px_20px_-10px_rgba(73,78,74,0.08)] py-1.5'
+            : 'bg-transparent text-white py-2.5',
           logoFont: 'font-vibes tracking-wide text-2xl',
           navFont: 'font-poppins text-xs uppercase tracking-[0.16em] font-normal text-current hover:text-[#896F4C]',
           cta: isScrolled
-            ? 'bg-black text-white border border-black hover:bg-neutral-800 text-xs tracking-wider uppercase font-normal px-5 py-2.5 transition-all duration-300'
-            : 'bg-white text-black border border-neutral-200 hover:bg-neutral-100 text-xs tracking-wider uppercase font-normal px-5 py-2.5 transition-all duration-300',
+            ? 'bg-black text-white border border-black hover:bg-neutral-800 text-[11px] tracking-wider uppercase font-normal px-4 py-1.5 transition-all duration-300'
+            : 'bg-white text-black border border-neutral-200 hover:bg-neutral-100 text-[11px] tracking-wider uppercase font-normal px-4 py-1.5 transition-all duration-300',
           indicator: 'bg-[#896F4C]'
         };
       case 'art-object':
@@ -89,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({ proposal, onOpenQuoteModal }) =>
         >
           <BrandLogo
             variant={isLogoLight ? 'light' : 'dark'}
-            size={isScrolled ? 'sm' : 'md'}
+            size={isScrolled ? 'xs' : 'sm'}
             withTagline={true}
           />
         </a>
