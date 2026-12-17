@@ -147,21 +147,6 @@ export const Footer: React.FC<FooterProps> = ({ proposal }) => {
           </div>
         </div>
 
-        {/* Legal Mentions (from administrative stamp and letterhead) */}
-        <div className="pt-8 pb-4 border-b border-current/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-mono opacity-50">
-          <span>Capital : {AGENCY_INFO.legalInfo.capital}</span>
-          <span>•</span>
-          <span>RC : {AGENCY_INFO.legalInfo.rc}</span>
-          <span>•</span>
-          <span>IF : {AGENCY_INFO.legalInfo.if}</span>
-          <span>•</span>
-          <span>ICE : {AGENCY_INFO.legalInfo.ice}</span>
-          <span>•</span>
-          <span>TP : {AGENCY_INFO.legalInfo.tp}</span>
-          <span>•</span>
-          <span>Agadir, Maroc</span>
-        </div>
-
         {/* Bottom row: Copyright & Back to Top */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className={styles.mutedText}>
