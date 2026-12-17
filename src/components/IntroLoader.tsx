@@ -7,7 +7,7 @@ interface IntroLoaderProps {
   durationMs?: number;
 }
 
-export const IntroLoader: React.FC<IntroLoaderProps> = ({ durationMs = 2400 }) => {
+export const IntroLoader: React.FC<IntroLoaderProps> = ({ durationMs = 5000 }) => {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
