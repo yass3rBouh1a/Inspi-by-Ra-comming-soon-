@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ProposalId } from '../types';
 import { AGENCY_INFO } from '../data/agencyData';
 import { BrandLogo } from './BrandLogo';
@@ -12,6 +12,9 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ proposal, onOpenQuoteModal }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isNavVisible, setIsNavVisible] = useState(true);
+  const isHoveringHeaderRef = useRef(false);
+  const hideTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,6 +23,34 @@ export const Header: React.FC<HeaderProps> = ({ proposal, onOpenQuoteModal }) =>
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Masquer la navbar s'il n'y a pas de mouvement de curseur pendant 2.5s
+  useEffect(() => {
+    const INACTIVITY_DELAY_MS = 2500;
+
+    const scheduleHide = () => {
+      if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = window.setTimeout(() => {
+        if (!isHoveringHeaderRef.current && !mobileMenuOpen) {
+          setIsNavVisible(false);
+        }
+      }, INACTIVITY_DELAY_MS);
+    };
+
+    const handleActivity = () => {
+      setIsNavVisible(true);
+      scheduleHide();
+    };
+
+    scheduleHide();
+    window.addEventListener('mousemove', handleActivity, { passive: true });
+    window.addEventListener('touchstart', handleActivity, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', handleActivity);
+      window.removeEventListener('touchstart', handleActivity);
+      if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
+    };
+  }, [mobileMenuOpen]);
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
@@ -74,7 +105,18 @@ export const Header: React.FC<HeaderProps> = ({ proposal, onOpenQuoteModal }) =>
   return (
     <header
       id="main-header"
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-5 sm:px-8 md:px-12 ${styles.container}`}
+      onMouseEnter={() => {
+        isHoveringHeaderRef.current = true;
+        setIsNavVisible(true);
+      }}
+      onMouseLeave={() => {
+        isHoveringHeaderRef.current = false;
+      }}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 px-5 sm:px-8 md:px-12 ${styles.container} ${
+        isNavVisible || mobileMenuOpen
+          ? 'translate-y-0 opacity-100 pointer-events-auto'
+          : '-translate-y-full opacity-0 pointer-events-none'
+      }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
