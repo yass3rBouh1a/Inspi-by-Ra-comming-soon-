@@ -22,81 +22,31 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = ''
 }) => {
   const isLight = variant === 'light';
-  
-  // Official colors from page 5 of Brand Guidelines
-  const charcoalGreen = '#494E4A';
-  const warmTaupe = '#896F4C';
-  const offWhite = '#FAFAF8';
 
-  const textColor = isLight ? offWhite : charcoalGreen;
-  const taglineColor = isLight ? '#DDD9D2' : '#494E4A';
-  const signatureColor = isLight ? '#C9AD88' : warmTaupe;
-
-  // Responsive scale multipliers
-  const scale = size === 'xs' ? 0.65 : size === 'sm' ? 0.8 : size === 'lg' ? 1.3 : size === 'xl' ? 1.6 : 1;
-  const width = Math.round(240 * scale);
-  const height = withTagline ? Math.round(70 * scale) : Math.round(52 * scale);
+  // Responsive height based on size prop
+  const heightClass =
+    size === 'xs'
+      ? 'h-9'
+      : size === 'sm'
+      ? 'h-11'
+      : size === 'lg'
+      ? 'h-16'
+      : size === 'xl'
+      ? 'h-20'
+      : 'h-13';
 
   return (
     <div
-      className={`inline-flex flex-col items-start select-none transition-all duration-300 ${className}`}
-      style={{ minWidth: width }}
+      className={`inline-flex items-center select-none transition-all duration-300 ${className}`}
       aria-label="Inspiration by RA — décoration, design d'intérieur, ameublement"
     >
-      <svg
-        viewBox="0 0 245 72"
-        width={width}
-        height={height}
-        className="w-auto h-full overflow-visible"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <g id="inspiration-wordmark">
-          {/* "Inspiration" in Vibes font with fallback */}
-          <text
-            x="2"
-            y="36"
-            fill={textColor}
-            fontFamily="'Vibes', 'Cormorant Garamond', 'Cinzel', serif"
-            fontSize="43"
-            fontWeight="400"
-            letterSpacing="0.02em"
-            style={{ textRendering: 'geometricPrecision' }}
-          >
-            Inspiration
-          </text>
-        </g>
-
-        {/* Subtitle / Baseline: "décoration, design d'intérieur, ameublement" in Poppins */}
-        {withTagline && (
-          <text
-            x="2"
-            y="50"
-            fill={taglineColor}
-            fontFamily="'Poppins', sans-serif"
-            fontSize="7.2"
-            fontWeight="400"
-            letterSpacing="0.01em"
-            opacity="0.95"
-            style={{ textRendering: 'geometricPrecision' }}
-          >
-            décoration, design d'intérieur, ameublement
-          </text>
-        )}
-
-        {/* Cursive Signature "by RA" in Warm Taupe (#896F4C) */}
-        <text
-          x="166"
-          y="60"
-          fill={signatureColor}
-          fontFamily="'Alex Brush', 'Marck Script', cursive"
-          fontSize="30"
-          fontWeight="400"
-          style={{ textRendering: 'geometricPrecision' }}
-        >
-          by RA
-        </text>
-      </svg>
+      <img
+        src="/assets/logo.png"
+        alt="Inspiration by RA — décoration, design d'intérieur, ameublement"
+        className={`${heightClass} w-auto object-contain transition-all duration-300 ${
+          isLight ? 'brightness-0 invert' : ''
+        }`}
+      />
     </div>
   );
 };
