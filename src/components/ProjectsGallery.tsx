@@ -155,7 +155,7 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
                   <img
                     src={activeProject.image}
                     alt={activeProject.title}
-                    className="w-full h-[220px] sm:h-[280px] lg:h-[36vh] max-h-[360px] object-cover object-center group-hover:scale-103 transition-transform duration-700 ease-out"
+                    className="w-full h-[250px] sm:h-[320px] lg:h-[44vh] max-h-[440px] object-cover object-center group-hover:scale-103 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/95 text-neutral-900 px-5 py-2.5 text-xs font-mono uppercase tracking-widest flex items-center gap-2 shadow-lg">
@@ -210,32 +210,32 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
           </div>
 
           {/* Horizontal Editorial Filmstrip / Thumbnails */}
-          <div className="pt-3 border-t border-neutral-200">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
+          <div className="pt-2 border-t border-neutral-200">
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
                 Index des Projets
               </span>
-              <div className="flex gap-2">
+              <div className="flex gap-1.5">
                 <button
                   onClick={() => scrollSlider('left')}
-                  className="p-1 text-neutral-400 hover:text-neutral-900"
+                  className="p-0.5 text-neutral-400 hover:text-neutral-900"
                   aria-label="Faire défiler la liste vers la gauche"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => scrollSlider('right')}
-                  className="p-1 text-neutral-400 hover:text-neutral-900"
+                  className="p-0.5 text-neutral-400 hover:text-neutral-900"
                   aria-label="Faire défiler la liste vers la droite"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
 
             <div
               ref={scrollContainerRef}
-              className="flex gap-4 overflow-x-auto overscroll-contain pb-2 hide-scrollbar scroll-smooth"
+              className="flex gap-2.5 overflow-x-auto overscroll-contain pb-1 hide-scrollbar scroll-smooth"
             >
               {PROJECTS.map((proj, idx) => {
                 const isCurrent = idx === activeProjectIndex;
@@ -244,33 +244,30 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
                     key={proj.id}
                     onMouseEnter={() => setActiveProjectIndex(idx)}
                     onClick={() => setActiveProjectIndex(idx)}
-                    className={`shrink-0 w-40 sm:w-48 cursor-pointer group transition-all duration-300 p-1.5 border ${
+                    className={`shrink-0 w-28 sm:w-32 cursor-pointer group transition-all duration-300 p-1 border ${
                       isCurrent
                         ? 'opacity-100 bg-neutral-100/90 border-neutral-900/30'
                         : 'opacity-40 hover:opacity-100 border-transparent hover:bg-neutral-100/50'
                     }`}
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden mb-2 bg-neutral-200">
+                    <div className="relative aspect-[16/9] overflow-hidden mb-1 bg-neutral-200">
                       <img
                         src={proj.image}
                         alt={proj.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       {isCurrent && (
-                        <div className="absolute top-2 left-2 w-2 h-2 rounded-full bg-neutral-900" />
+                        <div className="absolute top-1.5 left-1.5 w-1.5 h-1.5 rounded-full bg-neutral-900" />
                       )}
                     </div>
-                    <div className="flex items-baseline justify-between text-xs">
-                      <span className="font-serif-luxury text-sm font-medium text-neutral-900 truncate">
+                    <div className="flex items-baseline justify-between gap-1">
+                      <span className="font-serif-luxury text-xs font-medium text-neutral-900 truncate">
                         {proj.title}
                       </span>
-                      <span className="font-mono text-neutral-400 text-[10px] ml-2">
+                      <span className="font-mono text-neutral-400 text-[9px] shrink-0">
                         {proj.year}
                       </span>
                     </div>
-                    <span className="text-[11px] text-neutral-500 font-sans-clean block">
-                      {proj.type}
-                    </span>
                   </div>
                 );
               })}
