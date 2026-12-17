@@ -13,22 +13,40 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
   const [activeHoverIndex, setActiveHoverIndex] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const activeIndexRef = useRef(0);
+  const wheelLockRef = useRef(false);
 
-  // Garde le scroll dans la liste tant que tous les éléments ne sont pas passés
+  activeIndexRef.current = activeHoverIndex;
+
+  const focusService = (index: number) => {
+    setActiveHoverIndex(index);
+    const el = listRef.current?.children[index] as HTMLElement | undefined;
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
+
+  // Garde le scroll dans la section 03 tant que tous les services ne sont pas passés
   useEffect(() => {
     const section = sectionRef.current;
-    const list = listRef.current;
-    if (!section || !list || proposal !== 'editorial') return;
+    if (!section || proposal !== 'editorial') return;
 
     const onWheel = (e: WheelEvent) => {
       if (window.innerWidth < 1024) return;
-      const { scrollTop, scrollHeight, clientHeight } = list;
-      const atTop = scrollTop <= 2;
-      const atBottom = scrollTop + clientHeight >= scrollHeight - 2;
+      const idx = activeIndexRef.current;
 
-      if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) {
+      if (e.deltaY > 0 && idx < SERVICES.length - 1) {
         e.preventDefault();
-        list.scrollTop += e.deltaY;
+        if (wheelLockRef.current) return;
+        wheelLockRef.current = true;
+        focusService(idx + 1);
+        window.setTimeout(() => { wheelLockRef.current = false; }, 220);
+      } else if (e.deltaY < 0 && idx > 0) {
+        e.preventDefault();
+        if (wheelLockRef.current) return;
+        wheelLockRef.current = true;
+        focusService(idx - 1);
+        window.setTimeout(() => { wheelLockRef.current = false; }, 220);
       }
     };
 
@@ -41,27 +59,7 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
       direction === 'down'
         ? Math.min(SERVICES.length - 1, activeHoverIndex + 1)
         : Math.max(0, activeHoverIndex - 1);
-    setActiveHoverIndex(nextIndex);
-    const el = listRef.current?.children[nextIndex] as HTMLElement | undefined;
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  };
-
-  const handleListScroll = () => {
-    const container = listRef.current;
-    if (!container) return;
-    const containerTop = container.getBoundingClientRect().top;
-    let closestIdx = 0;
-    let closestDist = Infinity;
-    Array.from(container.children).forEach((child, idx) => {
-      const dist = Math.abs(child.getBoundingClientRect().top - containerTop);
-      if (dist < closestDist) {
-        closestDist = dist;
-        closestIdx = idx;
-      }
-    });
-    setActiveHoverIndex(closestIdx);
+    focusService(nextIndex);
   };
 
   // PROPOSITION 01 — EDITORIAL GALLERY
@@ -119,7 +117,6 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
 
               <div
                 ref={listRef}
-                onScroll={handleListScroll}
                 className="max-h-[46vh] lg:max-h-[54vh] overflow-y-auto overscroll-contain pr-2 divide-y divide-neutral-200 scroll-smooth snap-y snap-proximity hide-scrollbar"
               >
                 {SERVICES.map((service, index) => {
