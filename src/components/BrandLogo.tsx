@@ -74,148 +74,27 @@ export const BrandSeal: React.FC<BrandSealProps> = ({
   spinDurationSec = 20,
   className = ''
 }) => {
-  // Official Brand Guidelines Colors
-  const charcoalGreen = '#494E4A';
-  const warmTaupe = '#896F4C';
-  const softIvory = '#F3EEE9';
-  const richBlack = '#1D1D1D';
-  const offWhite = '#FAFAF8';
-
-  const bgColor =
-    variant === 'charcoal' || variant === 'slate'
-      ? charcoalGreen
-      : variant === 'richBlack'
-      ? richBlack
-      : variant === 'transparent'
-      ? 'transparent'
-      : softIvory;
-
-  const circleStroke =
-    variant === 'charcoal' || variant === 'slate' || variant === 'richBlack'
-      ? '#636A64'
-      : variant === 'transparent'
-      ? warmTaupe
-      : '#DDD6CC';
-
-  const textColor =
-    variant === 'charcoal' || variant === 'slate' || variant === 'richBlack' ? offWhite : charcoalGreen;
+  const isDarkBg =
+    variant === 'charcoal' || variant === 'slate' || variant === 'richBlack';
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center select-none ${
+      className={`relative inline-flex items-center justify-center select-none rounded-full ${
         interactive ? 'hover:scale-105 transition-transform duration-500 cursor-pointer' : ''
       } ${className}`}
       style={{ width: size, height: size }}
       title="Inspiration by RA — Sceau d'authenticité & label d'atelier"
     >
-      <svg
-        viewBox="0 0 200 200"
-        className="w-full h-full drop-shadow-sm"
-        style={{ overflow: 'visible' }}
-      >
-        <defs>
-          <path
-            id="brand-seal-path"
-            d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"
-          />
-        </defs>
-
-        {/* Outer Circle Ring */}
-        <circle
-          cx="100"
-          cy="100"
-          r="92"
-          fill={bgColor}
-          stroke={circleStroke}
-          strokeWidth="1.5"
-        />
-
-        {/* Inner Concentric Hairline Ring */}
-        <circle
-          cx="100"
-          cy="100"
-          r="59"
-          fill="none"
-          stroke={warmTaupe}
-          strokeWidth="0.8"
-          opacity="0.8"
-        />
-
-        {/* Outer Circular Text in Poppins uppercase */}
-        <g
-          style={
-            spinText
-              ? {
-                  transformOrigin: '100px 100px',
-                  animation: `brand-seal-spin ${spinDurationSec}s linear infinite`,
-                }
-              : undefined
-          }
-        >
-          <text
-            fill={textColor}
-            fontSize="8.2"
-            letterSpacing="0.16em"
-            fontFamily="'Poppins', sans-serif"
-            fontWeight="500"
-          >
-            <textPath
-              href="#brand-seal-path"
-              startOffset="0%"
-              textAnchor="middle"
-            >
-              • INSPIRATION • BY RA • DÉCORATION • DESIGN D'INTÉRIEUR • AMEUBLEMENT
-            </textPath>
-          </text>
-        </g>
-
-        {/* Left and Right Accent Dots in Warm Taupe (#896F4C) */}
-        <circle cx="25" cy="100" r="2.8" fill={warmTaupe} />
-        <circle cx="175" cy="100" r="2.8" fill={warmTaupe} />
-
-        {/* Center Monogram: "IN" in Vibes + cursive "by RA" in Warm Taupe */}
-        <g transform="translate(100, 95)">
-          {/* Letter I */}
-          <text
-            x="-20"
-            y="15"
-            fill={textColor}
-            fontFamily="'Vibes', 'Cormorant Garamond', serif"
-            fontSize="48"
-            fontWeight="400"
-            textAnchor="middle"
-          >
-            I
-          </text>
-
-          {/* Letter N */}
-          <text
-            x="14"
-            y="15"
-            fill={textColor}
-            fontFamily="'Vibes', 'Plus Jakarta Sans', sans-serif"
-            fontSize="46"
-            fontWeight="400"
-            textAnchor="middle"
-          >
-            N
-          </text>
-
-          {/* Cursive Signature "by RA" layered across */}
-          <text
-            x="12"
-            y="28"
-            fill={warmTaupe}
-            fontFamily="'Alex Brush', 'Marck Script', cursive"
-            fontSize="30"
-            fontStyle="italic"
-            fontWeight="400"
-            textAnchor="middle"
-          >
-            by RA
-          </text>
-        </g>
-      </svg>
+      <img
+        src="/assets/seal.png"
+        alt="Inspiration by RA — Cachet officiel"
+        className={`w-full h-full object-contain ${isDarkBg ? 'brightness-0 invert' : ''}`}
+        style={
+          spinText
+            ? { animation: `brand-seal-spin ${spinDurationSec}s linear infinite` }
+            : undefined
+        }
+      />
     </div>
   );
 };
