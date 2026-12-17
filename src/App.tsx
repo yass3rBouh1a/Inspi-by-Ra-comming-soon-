@@ -8,6 +8,7 @@ import { ProjectsGallery } from './components/ProjectsGallery';
 import { QuoteSection } from './components/QuoteSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
+import { IntroLoader } from './components/IntroLoader';
 
 const PROPOSAL: ProposalId = 'editorial';
 const SECTION_IDS = ['hero', 'about', 'services', 'projects', 'quote', 'contact'] as const;
@@ -101,6 +102,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen transition-colors duration-700 relative selection:bg-neutral-900 selection:text-white bg-[#FAF9F6] text-neutral-900">
+      <IntroLoader />
+
       {/* 1. HEADER */}
       <Header
         proposal={PROPOSAL}
