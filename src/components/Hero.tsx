@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ProposalId } from '../types';
 import { PROJECTS, HERO_VIDEO, AGENCY_INFO } from '../data/agencyData';
-import { BrandSeal } from './BrandLogo';
+import { BackToTopBadge } from './BackToTopBadge';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowDown, Film, Sliders, ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 
@@ -260,27 +260,8 @@ export const Hero: React.FC<HeroProps> = ({ proposal, onExploreClick, onQuoteCli
         )}
       </div>
 
-      {/* Brand Seal Medallion (from client's identity) in Hero */}
-      {heroMode === 'video' && (
-        <div
-          className="absolute bottom-8 right-6 sm:right-12 z-20 hidden md:flex items-center gap-3 bg-black/40 backdrop-blur-md border border-white/15 p-2 rounded-full shadow-2xl transition-all duration-300 hover:border-white/30"
-          title="Inspiration by RA • Sceau d'authenticité"
-        >
-          <BrandSeal
-            size={72}
-            variant="slate"
-            interactive={true}
-          />
-          <div className="pr-3 text-left hidden lg:block">
-            <span className="block text-[9px] uppercase tracking-[0.25em] text-white/90 font-mono">
-              Label d’Atelier
-            </span>
-            <span className="block text-[11px] text-amber-200/90 font-serif-luxury italic">
-              Décoration · Intérieur · Mobilier
-            </span>
-          </div>
-        </div>
-      )}
+      {/* Brand Seal Medallion / Floating Back-to-Top Badge */}
+      <BackToTopBadge showInHero={heroMode === 'video'} />
 
       {/* Slide indicator when in slides mode */}
       {heroMode === 'slides' && (

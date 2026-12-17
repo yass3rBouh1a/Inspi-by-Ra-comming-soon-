@@ -105,6 +105,8 @@ interface BrandSealProps {
   size?: number;
   variant?: 'charcoal' | 'slate' | 'richBlack' | 'ivory' | 'transparent';
   interactive?: boolean;
+  spinText?: boolean;
+  spinDurationSec?: number;
   className?: string;
 }
 
@@ -118,6 +120,8 @@ export const BrandSeal: React.FC<BrandSealProps> = ({
   size = 120,
   variant = 'charcoal',
   interactive = false,
+  spinText = false,
+  spinDurationSec = 20,
   className = ''
 }) => {
   // Official Brand Guidelines Colors
@@ -188,21 +192,32 @@ export const BrandSeal: React.FC<BrandSealProps> = ({
         />
 
         {/* Outer Circular Text in Poppins uppercase */}
-        <text
-          fill={textColor}
-          fontSize="8.2"
-          letterSpacing="0.16em"
-          fontFamily="'Poppins', sans-serif"
-          fontWeight="500"
+        <g
+          style={
+            spinText
+              ? {
+                  transformOrigin: '100px 100px',
+                  animation: `brand-seal-spin ${spinDurationSec}s linear infinite`,
+                }
+              : undefined
+          }
         >
-          <textPath
-            href="#brand-seal-path"
-            startOffset="0%"
-            textAnchor="middle"
+          <text
+            fill={textColor}
+            fontSize="8.2"
+            letterSpacing="0.16em"
+            fontFamily="'Poppins', sans-serif"
+            fontWeight="500"
           >
-            • INSPIRATION • BY RA • DÉCORATION • DESIGN D'INTÉRIEUR • AMEUBLEMENT
-          </textPath>
-        </text>
+            <textPath
+              href="#brand-seal-path"
+              startOffset="0%"
+              textAnchor="middle"
+            >
+              • INSPIRATION • BY RA • DÉCORATION • DESIGN D'INTÉRIEUR • AMEUBLEMENT
+            </textPath>
+          </text>
+        </g>
 
         {/* Left and Right Accent Dots in Warm Taupe (#896F4C) */}
         <circle cx="25" cy="100" r="2.8" fill={warmTaupe} />
