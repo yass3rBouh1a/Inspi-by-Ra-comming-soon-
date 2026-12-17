@@ -15,10 +15,10 @@ const PROJECT_TYPES = [
 ];
 
 const BUDGET_TIERS = [
-  '150 000 € — 300 000 €',
-  '300 000 € — 600 000 €',
-  '600 000 € — 1 000 000 €',
-  '> 1 000 000 €'
+  '150 000 MAD — 300 000 MAD',
+  '300 000 MAD — 600 000 MAD',
+  '600 000 MAD — 1 000 000 MAD',
+  '> 1 000 000 MAD'
 ];
 
 export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
