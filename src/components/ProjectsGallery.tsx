@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ProposalId, ProjectItem } from '../types';
 import { PROJECTS } from '../data/agencyData';
 import { motion, AnimatePresence } from 'motion/react';
@@ -15,6 +15,45 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
 }) => {
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const activeIndexRef = useRef(0);
+  const wheelLockRef = useRef(false);
+
+  activeIndexRef.current = activeProjectIndex;
+
+  // Garde le scroll sur la galerie tant que tous les projets ne sont pas passés
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || proposal !== 'editorial') return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (window.innerWidth < 1024) return;
+      const idx = activeIndexRef.current;
+
+      if (e.deltaY > 0 && idx < PROJECTS.length - 1) {
+        e.preventDefault();
+        if (wheelLockRef.current) return;
+        wheelLockRef.current = true;
+        const next = idx + 1;
+        setActiveProjectIndex(next);
+        const card = scrollContainerRef.current?.children[next] as HTMLElement | undefined;
+        card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        window.setTimeout(() => { wheelLockRef.current = false; }, 240);
+      } else if (e.deltaY < 0 && idx > 0) {
+        e.preventDefault();
+        if (wheelLockRef.current) return;
+        wheelLockRef.current = true;
+        const prev = idx - 1;
+        setActiveProjectIndex(prev);
+        const card = scrollContainerRef.current?.children[prev] as HTMLElement | undefined;
+        card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        window.setTimeout(() => { wheelLockRef.current = false; }, 240);
+      }
+    };
+
+    section.addEventListener('wheel', onWheel, { passive: false });
+    return () => section.removeEventListener('wheel', onWheel);
+  }, [proposal]);
 
   const activeProject = PROJECTS[activeProjectIndex];
 
@@ -37,6 +76,7 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
   if (proposal === 'editorial') {
     return (
       <section
+        ref={sectionRef}
         id="projects"
         aria-label="Galerie des projets de l'Atelier"
         className="min-h-screen flex flex-col justify-center py-20 lg:py-14 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80 overflow-hidden"
@@ -177,16 +217,19 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
 
             <div
               ref={scrollContainerRef}
-              className="flex gap-4 overflow-x-auto pb-2 hide-scrollbar scroll-smooth"
+              className="flex gap-4 overflow-x-auto overscroll-contain pb-2 hide-scrollbar scroll-smooth"
             >
               {PROJECTS.map((proj, idx) => {
                 const isCurrent = idx === activeProjectIndex;
                 return (
                   <div
                     key={proj.id}
+                    onMouseEnter={() => setActiveProjectIndex(idx)}
                     onClick={() => setActiveProjectIndex(idx)}
-                    className={`shrink-0 w-44 sm:w-56 cursor-pointer group transition-opacity duration-300 ${
-                      isCurrent ? 'opacity-100' : 'opacity-50 hover:opacity-85'
+                    className={`shrink-0 w-44 sm:w-56 cursor-pointer group transition-all duration-300 p-1.5 border ${
+                      isCurrent
+                        ? 'opacity-100 bg-neutral-100/90 border-neutral-900/30'
+                        : 'opacity-40 hover:opacity-100 border-transparent hover:bg-neutral-100/50'
                     }`}
                   >
                     <div className="relative aspect-[16/10] overflow-hidden mb-2 bg-neutral-200">
