@@ -201,34 +201,34 @@ export const Header: React.FC<HeaderProps> = ({ proposal, onOpenQuoteModal }) =>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden mt-4 pt-6 pb-8 border-t border-current/10 flex flex-col gap-6 px-2 animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="md:hidden mt-2 -mx-5 sm:-mx-8 px-6 pt-6 pb-8 bg-[#121214]/95 backdrop-blur-xl text-white border-t border-white/10 shadow-2xl flex flex-col gap-5 animate-in fade-in slide-in-from-top-4 duration-200">
           <button
             onClick={() => scrollToSection('about')}
-            className="text-left text-lg font-serif tracking-wider text-current"
+            className="text-left text-lg font-serif tracking-wider text-neutral-100 hover:text-[#C9A961] transition-colors"
           >
             01. À propos
           </button>
           <button
             onClick={() => scrollToSection('services')}
-            className="text-left text-lg font-serif tracking-wider text-current"
+            className="text-left text-lg font-serif tracking-wider text-neutral-100 hover:text-[#C9A961] transition-colors"
           >
             02. Services
           </button>
           <button
             onClick={() => scrollToSection('projects')}
-            className="text-left text-lg font-serif tracking-wider text-current"
+            className="text-left text-lg font-serif tracking-wider text-neutral-100 hover:text-[#C9A961] transition-colors"
           >
             03. Projets
           </button>
           <button
             onClick={() => scrollToSection('quote')}
-            className="text-left text-lg font-serif tracking-wider text-current"
+            className="text-left text-lg font-serif tracking-wider text-neutral-100 hover:text-[#C9A961] transition-colors"
           >
             04. Parlons de votre projet
           </button>
           <button
             onClick={() => scrollToSection('contact')}
-            className="text-left text-lg font-serif tracking-wider text-current"
+            className="text-left text-lg font-serif tracking-wider text-neutral-100 hover:text-[#C9A961] transition-colors"
           >
             05. Contact
           </button>
@@ -238,7 +238,7 @@ export const Header: React.FC<HeaderProps> = ({ proposal, onOpenQuoteModal }) =>
               setMobileMenuOpen(false);
               scrollToSection('quote');
             }}
-            className={`w-full text-center py-3 ${styles.cta}`}
+            className="w-full text-center py-3 bg-white text-black hover:bg-neutral-200 text-xs tracking-wider uppercase font-normal transition-all duration-300"
           >
             Demander un devis
           </button>
