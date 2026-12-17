@@ -1,0 +1,401 @@
+import React, { useState, useRef } from 'react';
+import { ProposalId, ProjectItem } from '../types';
+import { PROJECTS } from '../data/agencyData';
+import { motion, AnimatePresence } from 'motion/react';
+import { ChevronLeft, ChevronRight, Eye, ArrowUpRight, Sparkles } from 'lucide-react';
+
+interface ProjectsGalleryProps {
+  proposal: ProposalId;
+  onSelectProject: (project: ProjectItem) => void;
+}
+
+export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
+  proposal,
+  onSelectProject,
+}) => {
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const activeProject = PROJECTS[activeProjectIndex];
+
+  const nextProject = () => {
+    setActiveProjectIndex((prev) => (prev + 1) % PROJECTS.length);
+  };
+
+  const prevProject = () => {
+    setActiveProjectIndex((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length);
+  };
+
+  const scrollSlider = (direction: 'left' | 'right') => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = direction === 'left' ? -480 : 480;
+      scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
+
+  // PROPOSITION 01 — EDITORIAL GALLERY (Horizontal Curated Showcase)
+  if (proposal === 'editorial') {
+    return (
+      <section
+        id="projects"
+        aria-label="Galerie des projets de l'Atelier"
+        className="py-28 md:py-40 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80 overflow-hidden"
+      >
+        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+          {/* Section Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-neutral-300 pb-8 mb-12">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 block mb-2">
+                03 — Portfolio d'Architecture
+              </span>
+              <h2 className="font-serif-luxury text-4xl sm:text-6xl font-light tracking-tight text-neutral-900">
+                Sélection de Réalisations
+              </h2>
+            </div>
+            <div className="flex items-center gap-4 mt-6 md:mt-0">
+              <span className="text-xs font-mono text-neutral-400">
+                {activeProjectIndex + 1} / {PROJECTS.length}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={prevProject}
+                  aria-label="Projet précédent"
+                  className="w-10 h-10 border border-neutral-300 hover:border-neutral-900 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={nextProject}
+                  aria-label="Projet suivant"
+                  className="w-10 h-10 border border-neutral-300 hover:border-neutral-900 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Editorial Large Focal Showcase */}
+          <div className="relative mb-16">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProject.id}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end"
+              >
+                <div
+                  className="lg:col-span-8 cursor-pointer group relative overflow-hidden bg-neutral-100"
+                  onClick={() => onSelectProject(activeProject)}
+                >
+                  <img
+                    src={activeProject.image}
+                    alt={activeProject.title}
+                    className="w-full h-[450px] sm:h-[620px] object-cover object-center group-hover:scale-103 transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/95 text-neutral-900 px-5 py-2.5 text-xs font-mono uppercase tracking-widest flex items-center gap-2 shadow-lg">
+                      <Eye className="w-3.5 h-3.5" /> Explorer l'ouvrage
+                    </span>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-6 lg:pb-4">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3 text-xs font-mono text-neutral-400">
+                      <span>{activeProject.location}</span>
+                      <span>—</span>
+                      <span>{activeProject.year}</span>
+                    </div>
+
+                    <h3 className="font-serif-luxury text-3xl sm:text-4xl text-neutral-900 leading-tight">
+                      {activeProject.title}
+                    </h3>
+
+                    <span className="inline-block font-mono text-xs uppercase tracking-widest text-neutral-500 bg-neutral-100 px-3 py-1">
+                      {activeProject.type}
+                    </span>
+
+                    <p className="font-sans-clean text-sm leading-relaxed text-neutral-600 pt-2">
+                      {activeProject.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-6 border-t border-neutral-200">
+                    <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest block mb-2">
+                      Matériaux Signature
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeProject.materials.map((m) => (
+                        <span key={m} className="text-xs font-serif-luxury italic text-neutral-700">
+                          {m} ·
+                        </span>
+                      ))}
+                    </div>
+
+                    <button
+                      onClick={() => onSelectProject(activeProject)}
+                      className="mt-6 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-neutral-600 transition-colors"
+                    >
+                      <span>Voir la fiche détaillée</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Horizontal Editorial Filmstrip / Thumbnails */}
+          <div className="pt-8 border-t border-neutral-200">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
+                Index des Projets
+              </span>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => scrollSlider('left')}
+                  className="p-1 text-neutral-400 hover:text-neutral-900"
+                  aria-label="Faire défiler la liste vers la gauche"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => scrollSlider('right')}
+                  className="p-1 text-neutral-400 hover:text-neutral-900"
+                  aria-label="Faire défiler la liste vers la droite"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              ref={scrollContainerRef}
+              className="flex gap-6 overflow-x-auto pb-6 hide-scrollbar scroll-smooth"
+            >
+              {PROJECTS.map((proj, idx) => {
+                const isCurrent = idx === activeProjectIndex;
+                return (
+                  <div
+                    key={proj.id}
+                    onClick={() => setActiveProjectIndex(idx)}
+                    className={`shrink-0 w-64 sm:w-80 cursor-pointer group transition-opacity duration-300 ${
+                      isCurrent ? 'opacity-100' : 'opacity-50 hover:opacity-85'
+                    }`}
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden mb-3 bg-neutral-200">
+                      <img
+                        src={proj.image}
+                        alt={proj.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      {isCurrent && (
+                        <div className="absolute top-2 left-2 w-2 h-2 rounded-full bg-neutral-900" />
+                      )}
+                    </div>
+                    <div className="flex items-baseline justify-between text-xs">
+                      <span className="font-serif-luxury text-sm font-medium text-neutral-900 truncate">
+                        {proj.title}
+                      </span>
+                      <span className="font-mono text-neutral-400 text-[10px] ml-2">
+                        {proj.year}
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-neutral-500 font-sans-clean block">
+                      {proj.type}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // PROPOSITION 02 — ART OBJECT (Contemporary Monograph / Monumental Gallery)
+  if (proposal === 'art-object') {
+    return (
+      <section
+        id="projects"
+        aria-label="Portfolio expérimental d'architecture"
+        className="py-28 md:py-40 bg-[#0B0B0C] text-white border-b border-neutral-900"
+      >
+        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+          <div className="flex items-center justify-between font-mono text-xs text-neutral-500 uppercase tracking-[0.3em] mb-12">
+            <span>[ 03 / PORTFOLIO ]</span>
+            <span>OEUVRES HABITABLES</span>
+          </div>
+
+          <div className="mb-16">
+            <h2 className="font-display-art text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight text-white leading-none">
+              MONOGRAPHIE SPATIALE
+            </h2>
+          </div>
+
+          {/* Asymmetric Fullscreen Card Gallery */}
+          <div className="space-y-24">
+            {PROJECTS.map((project, index) => (
+              <div
+                key={project.id}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-t border-neutral-800/80 pt-12 group"
+              >
+                <div className="lg:col-span-4 space-y-6">
+                  <div className="flex items-center gap-4">
+                    <span className="font-mono text-4xl sm:text-5xl text-neutral-500 font-bold group-hover:text-white transition-colors">
+                      0{index + 1}
+                    </span>
+                    <span className="h-px flex-1 bg-neutral-800" />
+                    <span className="font-mono text-xs text-amber-400 uppercase tracking-widest">
+                      {project.year}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="font-display-art text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white group-hover:text-amber-300 transition-colors">
+                      {project.title}
+                    </h3>
+                    <p className="font-mono text-xs uppercase tracking-widest text-neutral-400 mt-2">
+                      {project.type} — {project.location}
+                    </p>
+                  </div>
+
+                  <p className="font-sans-clean text-sm text-neutral-400 leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  <div className="pt-2">
+                    <button
+                      onClick={() => onSelectProject(project)}
+                      className="inline-flex items-center gap-3 border border-neutral-700 bg-neutral-900/80 px-5 py-3 text-xs font-mono uppercase tracking-widest hover:border-white hover:bg-white hover:text-black transition-all"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                      <span>Fiche technique</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  className="lg:col-span-8 cursor-pointer overflow-hidden border border-neutral-800 relative bg-neutral-900"
+                  onClick={() => onSelectProject(project)}
+                >
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-[400px] sm:h-[520px] object-cover filter contrast-110 grayscale-[20%] group-hover:scale-105 transition-transform duration-700 ease-out"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-4 right-4 bg-black/80 backdrop-blur-md px-3 py-1 font-mono text-xs text-white border border-neutral-700">
+                    {project.surface}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // PROPOSITION 03 — QUIET LUXURY (Timeless Architectural Sanctuary)
+  return (
+    <section
+      id="projects"
+      aria-label="Projets d'architecture d'intérieur haut de gamme"
+      className="py-28 md:py-44 bg-[#F2ECE4] text-[#1E1B18] border-b border-[#E2DAD0]"
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E2DAD0] pb-8 mb-16">
+          <div>
+            <span className="font-cinzel text-xs uppercase tracking-[0.3em] text-[#8C7355] block mb-3">
+              Archives & Réalisations
+            </span>
+            <h2 className="font-cinzel text-3xl sm:text-5xl font-light tracking-[0.12em] text-[#1E1B18]">
+              Demeures d’Exception
+            </h2>
+          </div>
+          <p className="font-serif-luxury italic text-sm text-[#70675B] max-w-sm mt-4 md:mt-0">
+            Une collection de lieux singuliers où chaque détail résonne avec la matière vivante.
+          </p>
+        </div>
+
+        {/* Large Slider with warm serene aesthetic */}
+        <div className="relative">
+          <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-[#FAF7F2] border border-[#E0D8CC] shadow-sm">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProject.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute inset-0 w-full h-full cursor-pointer group"
+                onClick={() => onSelectProject(activeProject)}
+              >
+                <img
+                  src={activeProject.image}
+                  alt={activeProject.title}
+                  className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-1000 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 text-white max-w-xl">
+                  <span className="font-cinzel text-xs uppercase tracking-[0.25em] text-[#D8C7B0] block mb-2">
+                    {activeProject.type} · {activeProject.year}
+                  </span>
+                  <h3 className="font-serif-luxury text-3xl sm:text-5xl font-normal text-[#FAF8F5] mb-2">
+                    {activeProject.title}
+                  </h3>
+                  <p className="font-sans-clean text-xs sm:text-sm text-neutral-200 font-light max-w-md hidden sm:block">
+                    {activeProject.description}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Navigation Controls below the image */}
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 pt-4 border-t border-[#E2DAD0]">
+            <div className="flex items-center gap-6">
+              <span className="font-cinzel text-xs text-[#8C7355] tracking-widest">
+                PROJET {activeProjectIndex + 1} DE {PROJECTS.length}
+              </span>
+              <span className="text-xs font-serif-luxury italic text-[#6B6255]">
+                {activeProject.location} — {activeProject.surface}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => onSelectProject(activeProject)}
+                className="text-xs font-cinzel uppercase tracking-[0.2em] text-[#1E1B18] hover:text-[#8C7355] transition-colors border-b border-current pb-0.5"
+              >
+                Voir les détails de l'ouvrage
+              </button>
+              <div className="flex items-center gap-2 ml-4">
+                <button
+                  onClick={prevProject}
+                  aria-label="Projet précédent"
+                  className="w-10 h-10 border border-[#D5CCC0] text-[#1E1B18] hover:border-[#1E1B18] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={nextProject}
+                  aria-label="Projet suivant"
+                  className="w-10 h-10 border border-[#D5CCC0] text-[#1E1B18] hover:border-[#1E1B18] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

@@ -26,6 +26,8 @@ export const PROPOSALS: ProposalInfo[] = [
 
 export const AGENCY_INFO = {
   name: 'Inspiration by RA',
+  founder: 'Rachida Akherraz',
+  founderRole: 'CEO & Designer',
   monogram: 'IN by RA',
   tagline: 'décoration, design d\'intérieur, ameublement',
   subtitle: 'Décoration · Design d\'Intérieur · Ameublement',
@@ -35,9 +37,7 @@ export const AGENCY_INFO = {
   email: 'inspirationbyra@gmail.com',
   website: 'www.inspirationbyra.ma',
   phone: '+212 (0) 5 28 23 06 32',
-  whatsappUrl: 'https://api.whatsapp.com/send/?phone=212724471185&text&type=phone_number&app_absent=0',
-  instagram: 'inspiration_by_ra',
-  instagramUrl: 'https://www.instagram.com/inspiration_by_ra/',
+  instagram: 'inspiration-by-ra',
   facebook: 'inspiration-by-ra',
   yearFounded: '2020',
   brandGuidelinesDate: 'Juillet 2026',
@@ -61,7 +61,7 @@ export const AGENCY_INFO = {
     artObject: 'L’espace n’est pas un simple décor : c’est une œuvre sur mesure où design d’intérieur, textures nobles et mobilier exclusif dialoguent en harmonie.',
     quietLuxury: 'Une élégance discrète et intemporelle. Quand la justesse des proportions rencontre la haute facture de l’artisanat d’art.'
   },
-  aboutBio: 'Inspiration by RA réunit trois vocations complémentaires : la décoration subtile, le design d’intérieur sur mesure et l’ameublement de haute facture. Basée à Agadir et intervenant sur des résidences privées, villas de bord de mer et demeures de prestige au Maroc et à l’international, l’agence façonne des intérieurs où chaque volume, chaque matière et chaque pièce de mobilier racontent une histoire d’émotion et de sur-mesure.'
+  aboutBio: 'Fondée et dirigée par Rachida Akherraz, Inspiration by RA réunit trois vocations complémentaires : la décoration subtile, le design d’intérieur sur mesure et l’ameublement de haute facture. Basée à Agadir et intervenant sur des résidences privées, villas de bord de mer et demeures de prestige au Maroc et à l’international, l’agence façonne des intérieurs où chaque volume, chaque matière et chaque pièce de mobilier racontent une histoire d’émotion et de sur-mesure.'
 };
 
 export const HERO_VIDEO = {
