@@ -50,10 +50,10 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
           sectionBg: 'bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80',
           titleFont: 'font-serif-luxury text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight',
           subtitleFont: 'font-mono text-xs uppercase tracking-[0.25em] text-neutral-500',
-          input: 'w-full bg-transparent border-b border-neutral-300 focus:border-neutral-900 px-0 py-2.5 text-sm sm:text-base outline-none transition-colors font-sans-clean placeholder:text-neutral-400',
-          label: 'font-mono text-[11px] uppercase tracking-widest text-neutral-500 block mb-1',
-          select: 'w-full bg-transparent border-b border-neutral-300 focus:border-neutral-900 px-0 py-2.5 text-sm sm:text-base outline-none cursor-pointer font-sans-clean',
-          btn: 'w-full sm:w-auto bg-neutral-900 text-[#FAF9F6] hover:bg-neutral-800 text-xs tracking-[0.2em] uppercase font-medium px-10 py-3.5 transition-all duration-300'
+          input: 'w-full bg-transparent border-b border-neutral-300 focus:border-neutral-900 px-0 py-2 text-sm outline-none transition-colors font-sans-clean placeholder:text-neutral-400',
+          label: 'font-mono text-[11px] uppercase tracking-widest text-neutral-500 block mb-0.5',
+          select: 'w-full bg-transparent border-b border-neutral-300 focus:border-neutral-900 px-0 py-2 text-sm outline-none cursor-pointer font-sans-clean',
+          btn: 'w-full sm:w-auto bg-neutral-900 text-[#FAF9F6] hover:bg-neutral-800 text-xs tracking-[0.2em] uppercase font-medium px-10 py-3 transition-all duration-300'
         };
       case 'art-object':
         return {
@@ -85,11 +85,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
     <section
       id="quote"
       aria-label="Demande de devis et contact"
-      className={`min-h-screen flex flex-col justify-center py-20 lg:py-14 ${styles.sectionBg}`}
+      className={`min-h-screen lg:h-screen snap-start snap-always flex flex-col justify-center pt-20 pb-6 lg:pt-20 lg:pb-8 overflow-hidden ${styles.sectionBg}`}
     >
       <div className="max-w-5xl mx-auto w-full px-6 sm:px-12">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6">
           <span className={`${styles.subtitleFont} block mb-2`}>
             05 — Donnons vie à vos envies
           </span>
@@ -138,7 +138,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Row 1: Nom & Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>

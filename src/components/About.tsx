@@ -14,11 +14,11 @@ export const About: React.FC<AboutProps> = ({ proposal }) => {
       <section
         id="about"
         aria-label="À propos du studio"
-        className="relative min-h-screen flex flex-col justify-center py-20 lg:py-16 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/60"
+        className="relative min-h-screen lg:h-screen snap-start snap-always flex flex-col justify-center pt-20 pb-8 lg:pt-20 lg:pb-8 overflow-hidden bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/60"
       >
         <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 lg:px-16">
           {/* Header Tag / Micro-metadata */}
-          <div className="flex items-center justify-between border-b border-neutral-200 pb-4 mb-6 lg:mb-8">
+          <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-4 lg:mb-5">
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500">
               02 — Notre Philosophie
             </span>
@@ -28,53 +28,53 @@ export const About: React.FC<AboutProps> = ({ proposal }) => {
           </div>
 
           {/* Large Manifesto Statement */}
-          <div className="max-w-5xl mb-8 lg:mb-10">
-            <h2 className="font-serif-luxury text-2xl sm:text-3xl lg:text-4xl font-light leading-[1.2] tracking-tight text-neutral-900">
+          <div className="max-w-5xl mb-5 lg:mb-6">
+            <h2 className="font-serif-luxury text-2xl sm:text-3xl lg:text-[2rem] xl:text-4xl font-light leading-[1.18] tracking-tight text-neutral-900">
               {AGENCY_INFO.manifesto.editorial}
             </h2>
           </div>
 
           {/* Editorial Double Layout: Image + Short Presentation */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
             <div className="lg:col-span-7">
               <div className="relative overflow-hidden bg-neutral-100 group">
                 <img
                   src={ABOUT_IMAGE}
                   alt="Demeure contemporaine par Inspiration by RA"
-                  className="w-full h-[280px] sm:h-[340px] lg:h-[380px] object-cover object-center filter grayscale-[20%] transition-transform duration-700 ease-out group-hover:scale-103"
+                  className="w-full h-[240px] sm:h-[300px] lg:h-[42vh] max-h-[400px] object-cover object-center filter grayscale-[20%] transition-transform duration-700 ease-out group-hover:scale-103"
                   loading="lazy"
                 />
-                <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 text-[10px] uppercase font-mono tracking-widest text-neutral-800">
+                <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 text-[10px] uppercase font-mono tracking-widest text-neutral-800">
                   FIG. 00 — Étude d’ambiance & matières
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-5 lg:pb-2">
-              <div className="space-y-3">
+            <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-4 lg:pb-1">
+              <div className="space-y-2.5">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">
                   Notre Philosophie
                 </p>
-                <p className="font-sans-clean text-sm sm:text-base leading-relaxed text-neutral-700 font-normal">
+                <p className="font-sans-clean text-sm leading-relaxed text-neutral-700 font-normal">
                   Chez Inspiration by RA, nous cultivons l’art de transformer les espaces à travers une sélection de matières, de textures et de finitions.
                 </p>
-                <p className="font-sans-clean text-sm sm:text-base leading-relaxed text-neutral-700 font-normal">
+                <p className="font-sans-clean text-sm leading-relaxed text-neutral-700 font-normal">
                   Du parquet aux habillages muraux, en passant par les papiers peints et les moulures, nous vous accompagnons dans la création d’intérieurs harmonieux, élégants et intemporels.
                 </p>
-                <p className="font-serif-luxury italic text-base sm:text-lg text-neutral-900">
+                <p className="font-serif-luxury italic text-base text-neutral-900">
                   Notre ambition : donner vie à vos inspirations.
                 </p>
                 <div className="pt-1">
                   <button
                     onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
-                    className="cursor-pointer bg-neutral-900 text-[#FAF9F6] hover:bg-neutral-800 text-xs tracking-[0.2em] uppercase font-medium px-6 py-3 transition-all duration-300"
+                    className="cursor-pointer bg-neutral-900 text-[#FAF9F6] hover:bg-neutral-800 text-xs tracking-[0.2em] uppercase font-medium px-6 py-2.5 transition-all duration-300"
                   >
                     Découvrir notre univers
                   </button>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-neutral-200 space-y-2">
+              <div className="pt-3 border-t border-neutral-200 space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-mono text-neutral-600">
                   <span>DISCIPLINES</span>
                   <span className="text-neutral-900 font-sans">Décoration · Intérieur · Mobilier</span>

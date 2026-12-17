@@ -71,20 +71,20 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
         ref={sectionRef}
         id="services"
         aria-label="Prestations et expertises de l'Atelier"
-        className="min-h-screen flex flex-col justify-center py-20 lg:py-16 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80"
+        className="min-h-screen lg:h-screen snap-start snap-always flex flex-col justify-center pt-20 pb-8 lg:pt-20 lg:pb-8 overflow-hidden bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80"
       >
         <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 lg:px-16">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neutral-300 pb-4 mb-6 lg:mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neutral-300 pb-3 mb-4 lg:mb-5">
             <div>
-              <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 block mb-1.5">
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 block mb-1">
                 03 — Des matières qui font la différence
               </span>
               <h2 className="font-serif-luxury text-3xl sm:text-4xl font-light tracking-tight text-neutral-900">
                 Nos métiers & savoir-faire
               </h2>
             </div>
-            <p className="font-sans-clean text-xs sm:text-sm text-neutral-500 max-w-sm mt-3 sm:mt-0 font-normal">
+            <p className="font-sans-clean text-xs sm:text-sm text-neutral-500 max-w-sm mt-2 sm:mt-0 font-normal">
               Une approche où l’esthétique, la qualité et le souci du détail se rencontrent.
             </p>
           </div>
@@ -120,7 +120,7 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
               <div
                 ref={listRef}
                 onScroll={handleListScroll}
-                className="max-h-[400px] overflow-y-auto overscroll-contain pr-2 divide-y divide-neutral-200 scroll-smooth snap-y snap-proximity hide-scrollbar"
+                className="max-h-[46vh] lg:max-h-[54vh] overflow-y-auto overscroll-contain pr-2 divide-y divide-neutral-200 scroll-smooth snap-y snap-proximity hide-scrollbar"
               >
                 {SERVICES.map((service, index) => {
                   const isActive = activeHoverIndex === index;
@@ -169,8 +169,8 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
             </div>
 
             {/* Dynamic preview image fixed on the right */}
-            <div className="lg:col-span-5 sticky top-24 hidden lg:block">
-              <div className="relative h-[430px] w-full overflow-hidden bg-neutral-200 border border-neutral-200">
+            <div className="lg:col-span-5 hidden lg:block">
+              <div className="relative h-[46vh] lg:h-[54vh] max-h-[440px] w-full overflow-hidden bg-neutral-200 border border-neutral-200">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeHoverIndex}

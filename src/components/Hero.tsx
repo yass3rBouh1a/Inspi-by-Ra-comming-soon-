@@ -92,7 +92,7 @@ export const Hero: React.FC<HeroProps> = ({ proposal, onExploreClick, onQuoteCli
     <section
       id="hero"
       aria-label="Accueil"
-      className="relative w-full h-screen min-h-[640px] flex items-center justify-center overflow-hidden"
+      className="relative w-full h-screen min-h-[640px] snap-start snap-always flex items-center justify-center overflow-hidden"
     >
       {/* Background Media Container */}
       <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">

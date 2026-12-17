@@ -52,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ proposal }) => {
     <footer
       id="contact"
       aria-label="Informations et contacts du studio"
-      className={`py-20 md:py-28 ${styles.bg} border-t ${styles.border}`}
+      className={`snap-end py-16 md:py-24 ${styles.bg} border-t ${styles.border}`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
         {/* Top row: Brand & Locations */}
