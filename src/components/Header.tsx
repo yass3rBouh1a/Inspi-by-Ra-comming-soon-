@@ -39,7 +39,9 @@ export const Header: React.FC<HeaderProps> = ({ proposal, onOpenQuoteModal }) =>
             : 'bg-transparent text-white py-5',
           logoFont: 'font-vibes tracking-wide text-2xl',
           navFont: 'font-poppins text-xs uppercase tracking-[0.16em] font-normal text-current hover:text-[#896F4C]',
-          cta: 'bg-white text-black border border-neutral-200 hover:bg-neutral-100 text-xs tracking-wider uppercase font-normal px-5 py-2.5 transition-all duration-300',
+          cta: isScrolled
+            ? 'bg-black text-white border border-black hover:bg-neutral-800 text-xs tracking-wider uppercase font-normal px-5 py-2.5 transition-all duration-300'
+            : 'bg-white text-black border border-neutral-200 hover:bg-neutral-100 text-xs tracking-wider uppercase font-normal px-5 py-2.5 transition-all duration-300',
           indicator: 'bg-[#896F4C]'
         };
       case 'art-object':
