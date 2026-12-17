@@ -8,6 +8,7 @@ interface QuoteSectionProps {
 }
 
 const PROJECT_TYPES = [
+  'Choisissez un type de projet',
   'Projet Global (Design d’Intérieur + Décoration + Ameublement)',
   'Design d’Intérieur & Architecture Spatiale',
   'Décoration, Curation Matières & Textiles d’Éditeurs',
@@ -15,6 +16,7 @@ const PROJECT_TYPES = [
 ];
 
 const BUDGET_TIERS = [
+  'Sélectionnez une fourchette',
   '150 000 MAD — 300 000 MAD',
   '300 000 MAD — 600 000 MAD',
   '600 000 MAD — 1 000 000 MAD',
@@ -27,7 +29,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
     email: '',
     phone: '',
     projectType: PROJECT_TYPES[0],
-    budget: BUDGET_TIERS[1],
+    budget: BUDGET_TIERS[0],
     message: ''
   });
 
@@ -151,7 +153,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Ex. Salma El Idrissi"
+                      placeholder="Votre nom"
                       className={styles.input}
                     />
                   </div>
@@ -166,7 +168,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="salma@domaine.ma"
+                      placeholder="votre@email.com"
                       className={styles.input}
                     />
                   </div>
@@ -230,7 +232,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 {/* Row 4: Message */}
                 <div>
                   <label htmlFor="quote-message" className={styles.label}>
-                    Parlez-nous de votre projet
+                    Parlez-nous de votre projet *
                   </label>
                   <textarea
                     id="quote-message"
@@ -238,7 +240,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Localisation, superficie approximative, calendrier envisagé et vision esthétique..."
+                    placeholder="Décrivez brièvement votre besoin, vos envies ou les aménagements souhaités..."
                     className={`${styles.input} resize-none`}
                   />
                 </div>
@@ -246,7 +248,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 {/* Privacy disclaimer & CTA */}
                 <div className="pt-2.5 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <span className="text-[11px] text-neutral-500 font-sans-clean">
-                    Données traitées sous strict secret professionnel.
+                    * Champs obligatoires
                   </span>
 
                   <button

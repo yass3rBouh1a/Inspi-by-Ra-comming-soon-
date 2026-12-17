@@ -142,7 +142,7 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
                 03 — Des matières qui font la différence
               </span>
               <h2 className="font-serif-luxury text-3xl sm:text-4xl font-light tracking-tight text-neutral-900">
-                Nos métiers & savoir-faire
+                Nos Métiers & Savoir-Faire
               </h2>
             </div>
             <p className="font-sans-clean text-xs sm:text-sm text-neutral-500 max-w-sm mt-2 sm:mt-0 font-normal">
@@ -247,12 +247,11 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <div className="absolute bottom-6 left-6 right-6 text-white">
-                      <span className="font-mono text-xs uppercase tracking-widest text-white/80 block mb-1">
-                        Savoir-faire {SERVICES[activeHoverIndex].number}
+                      <span className="font-mono text-xs uppercase tracking-[0.25em] text-white/95 block leading-relaxed">
+                        DES INTÉRIEURS
+                        <br />
+                        QUI VOUS RESSEMBLENT
                       </span>
-                      <p className="font-serif-luxury text-lg font-normal">
-                        {SERVICES[activeHoverIndex].title}
-                      </p>
                     </div>
                   </motion.div>
                 </AnimatePresence>

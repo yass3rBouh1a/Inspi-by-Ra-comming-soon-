@@ -70,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({ proposal }) => {
           {/* Coordinates & Founder */}
           <div className="md:col-span-4 space-y-3">
             <span className="font-mono text-xs uppercase tracking-widest opacity-40 block mb-2">
-              Adresse & Contact
+              Bureaux & Salons Privés
             </span>
             <p className="text-sm font-sans-clean font-medium text-amber-200/90">
               {AGENCY_INFO.founder} — <span className="font-normal opacity-80">{AGENCY_INFO.founderRole}</span>
@@ -100,9 +100,19 @@ export const Footer: React.FC<FooterProps> = ({ proposal }) => {
           {/* Socials & Studio links */}
           <div className="md:col-span-3 space-y-3">
             <span className="font-mono text-xs uppercase tracking-widest opacity-40 block mb-2">
-              Réseaux sociaux
+              Archives & Réseaux
             </span>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
+              <li>
+                <a
+                  href={`https://${AGENCY_INFO.website}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.link}
+                >
+                  {AGENCY_INFO.website}
+                </a>
+              </li>
               <li>
                 <a
                   href={`https://instagram.com/${AGENCY_INFO.instagram}`}
@@ -115,21 +125,23 @@ export const Footer: React.FC<FooterProps> = ({ proposal }) => {
               </li>
               <li>
                 <a
-                  href={`https://facebook.com/${AGENCY_INFO.facebook}`}
+                  href="https://pinterest.com"
                   target="_blank"
                   rel="noreferrer"
                   className={styles.link}
                 >
-                  Facebook : @{AGENCY_INFO.facebook}
+                  Pinterest
                 </a>
               </li>
               <li>
-                <span className="text-xs opacity-60 block pt-3 font-mono uppercase tracking-wider">
-                  Charte & Direction Artistique
-                </span>
-                <span className="text-xs opacity-80 font-sans-clean">
-                  Brand Guidelines • {AGENCY_INFO.brandGuidelinesDate}
-                </span>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.link}
+                >
+                  LinkedIn
+                </a>
               </li>
             </ul>
           </div>
