@@ -39,19 +39,19 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
       <section
         id="projects"
         aria-label="Galerie des projets de l'Atelier"
-        className="py-28 md:py-40 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80 overflow-hidden"
+        className="min-h-screen flex flex-col justify-center py-20 lg:py-14 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80 overflow-hidden"
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 lg:px-16">
           {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-neutral-300 pb-8 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-neutral-300 pb-4 mb-6 lg:mb-8">
             <div>
-              <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 block mb-2">
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 block mb-1.5">
                 04 — De l’inspiration à la réalité
               </span>
-              <h2 className="font-serif-luxury text-4xl sm:text-6xl font-light tracking-tight text-neutral-900">
+              <h2 className="font-serif-luxury text-3xl sm:text-4xl font-light tracking-tight text-neutral-900">
                 Sélection de réalisations
               </h2>
-              <p className="mt-4 font-sans-clean text-sm text-neutral-600 max-w-xl">
+              <p className="mt-2 font-sans-clean text-xs sm:text-sm text-neutral-600 max-w-xl">
                 <span className="font-medium text-neutral-900">Un intérieur élégant et chaleureux :</span>{' '}
                 Un équilibre subtil entre matières naturelles, textures modernes et détails raffinés.
               </p>
@@ -80,7 +80,7 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
           </div>
 
           {/* Editorial Large Focal Showcase */}
-          <div className="relative mb-16">
+          <div className="relative mb-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeProject.id}
@@ -88,7 +88,7 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end"
               >
                 <div
                   className="lg:col-span-8 cursor-pointer group relative overflow-hidden bg-neutral-100"
@@ -97,7 +97,7 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
                   <img
                     src={activeProject.image}
                     alt={activeProject.title}
-                    className="w-full h-[450px] sm:h-[620px] object-cover object-center group-hover:scale-103 transition-transform duration-700 ease-out"
+                    className="w-full h-[260px] sm:h-[320px] lg:h-[360px] object-cover object-center group-hover:scale-103 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/95 text-neutral-900 px-5 py-2.5 text-xs font-mono uppercase tracking-widest flex items-center gap-2 shadow-lg">
@@ -152,8 +152,8 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
           </div>
 
           {/* Horizontal Editorial Filmstrip / Thumbnails */}
-          <div className="pt-8 border-t border-neutral-200">
-            <div className="flex items-center justify-between mb-4">
+          <div className="pt-4 border-t border-neutral-200">
+            <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
                 Index des Projets
               </span>
@@ -177,7 +177,7 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
 
             <div
               ref={scrollContainerRef}
-              className="flex gap-6 overflow-x-auto pb-6 hide-scrollbar scroll-smooth"
+              className="flex gap-4 overflow-x-auto pb-2 hide-scrollbar scroll-smooth"
             >
               {PROJECTS.map((proj, idx) => {
                 const isCurrent = idx === activeProjectIndex;
@@ -185,11 +185,11 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
                   <div
                     key={proj.id}
                     onClick={() => setActiveProjectIndex(idx)}
-                    className={`shrink-0 w-64 sm:w-80 cursor-pointer group transition-opacity duration-300 ${
+                    className={`shrink-0 w-44 sm:w-56 cursor-pointer group transition-opacity duration-300 ${
                       isCurrent ? 'opacity-100' : 'opacity-50 hover:opacity-85'
                     }`}
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden mb-3 bg-neutral-200">
+                    <div className="relative aspect-[16/10] overflow-hidden mb-2 bg-neutral-200">
                       <img
                         src={proj.image}
                         alt={proj.title}

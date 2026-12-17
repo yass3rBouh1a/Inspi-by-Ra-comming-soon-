@@ -18,26 +18,26 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
       <section
         id="services"
         aria-label="Prestations et expertises de l'Atelier"
-        className="py-28 md:py-40 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80"
+        className="min-h-screen flex flex-col justify-center py-20 lg:py-16 bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80"
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 lg:px-16">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neutral-300 pb-8 mb-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neutral-300 pb-4 mb-6 lg:mb-8">
             <div>
-              <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 block mb-2">
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 block mb-1.5">
                 03 — Des matières qui font la différence
               </span>
-              <h2 className="font-serif-luxury text-4xl sm:text-5xl font-light tracking-tight text-neutral-900">
+              <h2 className="font-serif-luxury text-3xl sm:text-4xl font-light tracking-tight text-neutral-900">
                 Nos métiers & savoir-faire
               </h2>
             </div>
-            <p className="font-sans-clean text-xs sm:text-sm text-neutral-500 max-w-sm mt-4 sm:mt-0 font-normal">
+            <p className="font-sans-clean text-xs sm:text-sm text-neutral-500 max-w-sm mt-3 sm:mt-0 font-normal">
               Une approche où l’esthétique, la qualité et le souci du détail se rencontrent.
             </p>
           </div>
 
           {/* Interactive Editorial List with Side Image Preview */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 divide-y divide-neutral-200">
               {SERVICES.map((service, index) => {
                 const isHovered = activeHoverIndex === index;
@@ -45,30 +45,30 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
                   <div
                     key={service.number}
                     onMouseEnter={() => setActiveHoverIndex(index)}
-                    className="py-8 group cursor-pointer transition-colors duration-300"
+                    className="py-3.5 group cursor-pointer transition-colors duration-300"
                   >
-                    <div className="flex items-baseline justify-between mb-3">
-                      <div className="flex items-baseline gap-6">
-                        <span className="font-mono text-sm text-neutral-400 group-hover:text-neutral-900 transition-colors">
+                    <div className="flex items-baseline justify-between mb-1">
+                      <div className="flex items-baseline gap-4">
+                        <span className="font-mono text-xs text-neutral-400 group-hover:text-neutral-900 transition-colors">
                           {service.number}
                         </span>
-                        <h3 className="font-serif-luxury text-2xl sm:text-3xl font-medium tracking-tight group-hover:translate-x-1.5 transition-transform duration-300">
+                        <h3 className="font-serif-luxury text-xl sm:text-2xl font-medium tracking-tight group-hover:translate-x-1.5 transition-transform duration-300">
                           {service.title}
                         </h3>
                       </div>
                       <ArrowRight className="w-4 h-4 text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
 
-                    <p className="font-sans-clean text-sm leading-relaxed text-neutral-600 pl-11 max-w-xl">
+                    <p className="font-sans-clean text-xs sm:text-sm leading-relaxed text-neutral-600 pl-8 max-w-xl">
                       {service.shortDesc}
                     </p>
 
                     {/* Deliverables tags */}
-                    <div className="pl-11 mt-4 flex flex-wrap gap-2">
+                    <div className="pl-8 mt-2 flex flex-wrap gap-1.5">
                       {service.deliverables.map((item) => (
                         <span
                           key={item}
-                          className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 bg-neutral-100 px-2.5 py-1"
+                          className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 bg-neutral-100 px-2 py-0.5"
                         >
                           {item}
                         </span>
@@ -80,8 +80,8 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
             </div>
 
             {/* Dynamic preview image pinned on the right */}
-            <div className="lg:col-span-5 sticky top-32 hidden lg:block">
-              <div className="relative h-[480px] w-full overflow-hidden bg-neutral-200 border border-neutral-200">
+            <div className="lg:col-span-5 hidden lg:block">
+              <div className="relative h-[420px] w-full overflow-hidden bg-neutral-200 border border-neutral-200">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeHoverIndex}
