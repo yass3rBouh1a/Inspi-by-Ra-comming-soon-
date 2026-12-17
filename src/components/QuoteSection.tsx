@@ -244,7 +244,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 </div>
 
                 {/* Privacy disclaimer & CTA */}
-                <div className="pt-2.5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-current/10">
+                <div className="pt-2.5 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <span className="text-[11px] text-neutral-500 font-sans-clean">
                     Données traitées sous strict secret professionnel.
                   </span>
