@@ -180,7 +180,7 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
 
               <div
                 ref={listRef}
-                className="max-h-[46vh] lg:max-h-[54vh] overflow-y-auto overscroll-contain pr-2 divide-y divide-neutral-200 scroll-smooth snap-y snap-proximity hide-scrollbar"
+                className="max-h-[66vh] sm:max-h-[68vh] lg:max-h-[54vh] overflow-y-auto overscroll-contain pr-2 divide-y divide-neutral-200 scroll-smooth snap-y snap-proximity hide-scrollbar"
               >
                 {SERVICES.map((service, index) => {
                   const isActive = activeHoverIndex === index;
