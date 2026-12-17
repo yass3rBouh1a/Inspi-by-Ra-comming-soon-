@@ -8,9 +8,14 @@ interface IntroLoaderProps {
 }
 
 export const IntroLoader: React.FC<IntroLoaderProps> = ({ durationMs = 3000 }) => {
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return !window.matchMedia('(max-width: 767px)').matches;
+  });
 
   useEffect(() => {
+    if (!isVisible) return;
+
     const timer = window.setTimeout(() => {
       setIsVisible(false);
     }, durationMs);
@@ -26,7 +31,7 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ durationMs = 3000 }) =
       window.clearTimeout(timer);
       window.removeEventListener('keydown', handleQuickDismiss);
     };
-  }, [durationMs]);
+  }, [durationMs, isVisible]);
 
   return (
     <AnimatePresence>
