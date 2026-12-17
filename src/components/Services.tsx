@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { ProposalId, ServiceItem } from '../types';
 import { SERVICES } from '../data/agencyData';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, Plus } from 'lucide-react';
+import { ArrowRight, ChevronUp, ChevronDown } from 'lucide-react';
 
 interface ServicesProps {
   proposal: ProposalId;
@@ -11,6 +11,35 @@ interface ServicesProps {
 
 export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService }) => {
   const [activeHoverIndex, setActiveHoverIndex] = useState(0);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const rollServices = (direction: 'up' | 'down') => {
+    const nextIndex =
+      direction === 'down'
+        ? Math.min(SERVICES.length - 1, activeHoverIndex + 1)
+        : Math.max(0, activeHoverIndex - 1);
+    setActiveHoverIndex(nextIndex);
+    const el = listRef.current?.children[nextIndex] as HTMLElement | undefined;
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
+
+  const handleListScroll = () => {
+    const container = listRef.current;
+    if (!container) return;
+    const containerTop = container.getBoundingClientRect().top;
+    let closestIdx = 0;
+    let closestDist = Infinity;
+    Array.from(container.children).forEach((child, idx) => {
+      const dist = Math.abs(child.getBoundingClientRect().top - containerTop);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
+    });
+    setActiveHoverIndex(closestIdx);
+  };
 
   // PROPOSITION 01 — EDITORIAL GALLERY
   if (proposal === 'editorial') {
@@ -36,52 +65,86 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
             </p>
           </div>
 
-          {/* Interactive Editorial List with Side Image Preview */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7 divide-y divide-neutral-200">
-              {SERVICES.map((service, index) => {
-                const isHovered = activeHoverIndex === index;
-                return (
-                  <div
-                    key={service.number}
-                    onMouseEnter={() => setActiveHoverIndex(index)}
-                    className="py-3.5 group cursor-pointer transition-colors duration-300"
+          {/* Interactive Editorial List with Fixed Side Image Preview */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-7 relative">
+              {/* Roll controls */}
+              <div className="flex items-center justify-between mb-2 text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+                <span>
+                  {String(activeHoverIndex + 1).padStart(2, '0')} / {String(SERVICES.length).padStart(2, '0')}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => rollServices('up')}
+                    aria-label="Service précédent"
+                    className="w-7 h-7 border border-neutral-300 hover:border-neutral-900 text-neutral-600 hover:text-neutral-900 flex items-center justify-center transition-colors cursor-pointer"
                   >
-                    <div className="flex items-baseline justify-between mb-1">
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs text-neutral-400 group-hover:text-neutral-900 transition-colors">
-                          {service.number}
-                        </span>
-                        <h3 className="font-serif-luxury text-xl sm:text-2xl font-medium tracking-tight group-hover:translate-x-1.5 transition-transform duration-300">
-                          {service.title}
-                        </h3>
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => rollServices('down')}
+                    aria-label="Service suivant"
+                    className="w-7 h-7 border border-neutral-300 hover:border-neutral-900 text-neutral-600 hover:text-neutral-900 flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div
+                ref={listRef}
+                onScroll={handleListScroll}
+                className="max-h-[400px] overflow-y-auto pr-2 divide-y divide-neutral-200 scroll-smooth snap-y snap-proximity hide-scrollbar"
+              >
+                {SERVICES.map((service, index) => {
+                  const isActive = activeHoverIndex === index;
+                  return (
+                    <div
+                      key={service.number}
+                      onMouseEnter={() => setActiveHoverIndex(index)}
+                      onClick={() => setActiveHoverIndex(index)}
+                      className={`py-5 group cursor-pointer transition-all duration-300 snap-start ${
+                        isActive ? 'opacity-100' : 'opacity-65 hover:opacity-100'
+                      }`}
+                    >
+                      <div className="flex items-baseline justify-between mb-1.5">
+                        <div className="flex items-baseline gap-4">
+                          <span className="font-mono text-xs text-neutral-400 group-hover:text-neutral-900 transition-colors">
+                            {service.number}
+                          </span>
+                          <h3 className="font-serif-luxury text-xl sm:text-2xl font-medium tracking-tight group-hover:translate-x-1.5 transition-transform duration-300">
+                            {service.title}
+                          </h3>
+                        </div>
+                        <ArrowRight className={`w-4 h-4 text-neutral-500 transition-opacity ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`} />
                       </div>
-                      <ArrowRight className="w-4 h-4 text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </div>
 
-                    <p className="font-sans-clean text-xs sm:text-sm leading-relaxed text-neutral-600 pl-8 max-w-xl">
-                      {service.shortDesc}
-                    </p>
+                      <p className="font-sans-clean text-xs sm:text-sm leading-relaxed text-neutral-600 pl-8 max-w-xl">
+                        {service.shortDesc}
+                      </p>
 
-                    {/* Deliverables tags */}
-                    <div className="pl-8 mt-2 flex flex-wrap gap-1.5">
-                      {service.deliverables.map((item) => (
-                        <span
-                          key={item}
-                          className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 bg-neutral-100 px-2 py-0.5"
-                        >
-                          {item}
-                        </span>
-                      ))}
+                      {/* Deliverables tags */}
+                      <div className="pl-8 mt-2.5 flex flex-wrap gap-1.5">
+                        {service.deliverables.map((item) => (
+                          <span
+                            key={item}
+                            className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 bg-neutral-100 px-2 py-0.5"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Dynamic preview image pinned on the right */}
-            <div className="lg:col-span-5 hidden lg:block">
-              <div className="relative h-[420px] w-full overflow-hidden bg-neutral-200 border border-neutral-200">
+            {/* Dynamic preview image fixed on the right */}
+            <div className="lg:col-span-5 sticky top-24 hidden lg:block">
+              <div className="relative h-[430px] w-full overflow-hidden bg-neutral-200 border border-neutral-200">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeHoverIndex}
