@@ -137,56 +137,67 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
             </div>
           </div>
 
-          {/* Editorial Large Focal Showcase */}
-          <div className="relative mb-4">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProject.id}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end"
-              >
-                <div
-                  className="lg:col-span-8 cursor-pointer group relative overflow-hidden bg-neutral-100"
+          {/* Editorial Large Focal Showcase + Right Column with Project Index Underneath */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+            {/* Left: Large Focal Image */}
+            <div className="lg:col-span-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeProject.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className="cursor-pointer group relative overflow-hidden bg-neutral-100 h-full"
                   onClick={() => onSelectProject(activeProject)}
                 >
                   <img
                     src={activeProject.image}
                     alt={activeProject.title}
-                    className="w-full h-[250px] sm:h-[320px] lg:h-[44vh] max-h-[440px] object-cover object-center group-hover:scale-103 transition-transform duration-700 ease-out"
+                    className="w-full h-[260px] sm:h-[340px] lg:h-[60vh] max-h-[540px] object-cover object-center group-hover:scale-103 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/95 text-neutral-900 px-5 py-2.5 text-xs font-mono uppercase tracking-widest flex items-center gap-2 shadow-lg">
                       <Eye className="w-3.5 h-3.5" /> Explorer l'ouvrage
                     </span>
                   </div>
-                </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
-                <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-6 lg:pb-4">
-                  <div className="space-y-4">
+            {/* Right: Project Details + Index des Projets underneath */}
+            <div className="lg:col-span-4 flex flex-col justify-between space-y-4">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeProject.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="space-y-4"
+                >
+                  <div className="space-y-2.5">
                     <div className="flex items-center gap-3 text-xs font-mono text-neutral-400">
                       <span>{activeProject.location}</span>
                       <span>—</span>
                       <span>{activeProject.year}</span>
                     </div>
 
-                    <h3 className="font-serif-luxury text-3xl sm:text-4xl text-neutral-900 leading-tight">
+                    <h3 className="font-serif-luxury text-2xl sm:text-3xl text-neutral-900 leading-tight">
                       {activeProject.title}
                     </h3>
 
-                    <span className="inline-block font-mono text-xs uppercase tracking-widest text-neutral-500 bg-neutral-100 px-3 py-1">
+                    <span className="inline-block font-mono text-[11px] uppercase tracking-widest text-neutral-500 bg-neutral-100 px-2.5 py-1">
                       {activeProject.type}
                     </span>
 
-                    <p className="font-sans-clean text-sm leading-relaxed text-neutral-600 pt-2">
+                    <p className="font-sans-clean text-xs sm:text-sm leading-relaxed text-neutral-600 pt-1">
                       {activeProject.description}
                     </p>
                   </div>
 
-                  <div className="pt-6 border-t border-neutral-200">
-                    <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest block mb-2">
+                  <div className="pt-3 border-t border-neutral-200">
+                    <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest block mb-1.5">
                       Matériaux Signature
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -199,78 +210,78 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
 
                     <button
                       onClick={() => onSelectProject(activeProject)}
-                      className="mt-6 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-neutral-600 transition-colors cursor-pointer"
+                      className="mt-4 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-neutral-600 transition-colors cursor-pointer"
                     >
                       <span>Découvrir la réalisation →</span>
                     </button>
                   </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+                </motion.div>
+              </AnimatePresence>
 
-          {/* Horizontal Editorial Filmstrip / Thumbnails */}
-          <div className="pt-2 border-t border-neutral-200">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
-                Index des Projets
-              </span>
-              <div className="flex gap-1.5">
-                <button
-                  onClick={() => scrollSlider('left')}
-                  className="p-0.5 text-neutral-400 hover:text-neutral-900"
-                  aria-label="Faire défiler la liste vers la gauche"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  onClick={() => scrollSlider('right')}
-                  className="p-0.5 text-neutral-400 hover:text-neutral-900"
-                  aria-label="Faire défiler la liste vers la droite"
-                >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            <div
-              ref={scrollContainerRef}
-              className="flex gap-2.5 overflow-x-auto overscroll-contain pb-1 hide-scrollbar scroll-smooth"
-            >
-              {PROJECTS.map((proj, idx) => {
-                const isCurrent = idx === activeProjectIndex;
-                return (
-                  <div
-                    key={proj.id}
-                    onMouseEnter={() => setActiveProjectIndex(idx)}
-                    onClick={() => setActiveProjectIndex(idx)}
-                    className={`shrink-0 w-28 sm:w-32 cursor-pointer group transition-all duration-300 p-1 border ${
-                      isCurrent
-                        ? 'opacity-100 bg-neutral-100/90 border-neutral-900/30'
-                        : 'opacity-40 hover:opacity-100 border-transparent hover:bg-neutral-100/50'
-                    }`}
-                  >
-                    <div className="relative aspect-[16/9] overflow-hidden mb-1 bg-neutral-200">
-                      <img
-                        src={proj.image}
-                        alt={proj.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      {isCurrent && (
-                        <div className="absolute top-1.5 left-1.5 w-1.5 h-1.5 rounded-full bg-neutral-900" />
-                      )}
-                    </div>
-                    <div className="flex items-baseline justify-between gap-1">
-                      <span className="font-serif-luxury text-xs font-medium text-neutral-900 truncate">
-                        {proj.title}
-                      </span>
-                      <span className="font-mono text-neutral-400 text-[9px] shrink-0">
-                        {proj.year}
-                      </span>
-                    </div>
+              {/* Horizontal Editorial Filmstrip / Thumbnails under Project Details */}
+              <div className="pt-3 border-t border-neutral-200">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+                    Index des Projets
+                  </span>
+                  <div className="flex gap-1.5">
+                    <button
+                      onClick={() => scrollSlider('left')}
+                      className="p-0.5 text-neutral-400 hover:text-neutral-900 cursor-pointer"
+                      aria-label="Faire défiler la liste vers la gauche"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => scrollSlider('right')}
+                      className="p-0.5 text-neutral-400 hover:text-neutral-900 cursor-pointer"
+                      aria-label="Faire défiler la liste vers la droite"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
                   </div>
-                );
-              })}
+                </div>
+
+                <div
+                  ref={scrollContainerRef}
+                  className="flex gap-2 overflow-x-auto overscroll-contain pb-1 hide-scrollbar scroll-smooth"
+                >
+                  {PROJECTS.map((proj, idx) => {
+                    const isCurrent = idx === activeProjectIndex;
+                    return (
+                      <div
+                        key={proj.id}
+                        onMouseEnter={() => setActiveProjectIndex(idx)}
+                        onClick={() => setActiveProjectIndex(idx)}
+                        className={`shrink-0 w-24 sm:w-28 cursor-pointer group transition-all duration-300 p-1 border ${
+                          isCurrent
+                            ? 'opacity-100 bg-neutral-100/90 border-neutral-900/30'
+                            : 'opacity-40 hover:opacity-100 border-transparent hover:bg-neutral-100/50'
+                        }`}
+                      >
+                        <div className="relative aspect-[16/9] overflow-hidden mb-1 bg-neutral-200">
+                          <img
+                            src={proj.image}
+                            alt={proj.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          {isCurrent && (
+                            <div className="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-neutral-900" />
+                          )}
+                        </div>
+                        <div className="flex items-baseline justify-between gap-1">
+                          <span className="font-serif-luxury text-[11px] font-medium text-neutral-900 truncate">
+                            {proj.title}
+                          </span>
+                          <span className="font-mono text-neutral-400 text-[9px] shrink-0">
+                            {proj.year}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>
