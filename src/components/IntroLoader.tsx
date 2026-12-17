@@ -47,7 +47,7 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ durationMs = 3000 }) =
             className="flex flex-col items-center max-w-md space-y-8"
           >
             {/* Logo officiel */}
-            <BrandLogo variant="light" size="lg" />
+            <BrandLogo variant="light" size="xl" className="[&>img]:h-24 sm:[&>img]:h-28" />
 
             {/* Indication flèches haut / bas */}
             <div className="space-y-4">
