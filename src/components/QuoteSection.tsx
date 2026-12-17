@@ -48,12 +48,12 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
       case 'editorial':
         return {
           sectionBg: 'bg-[#FAF9F6] text-neutral-900 border-b border-neutral-200/80',
-          titleFont: 'font-serif-luxury text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight',
+          titleFont: 'font-serif-luxury text-3xl sm:text-4xl font-light tracking-tight',
           subtitleFont: 'font-mono text-xs uppercase tracking-[0.25em] text-neutral-500',
-          input: 'w-full bg-transparent border-b border-neutral-300 focus:border-neutral-900 px-0 py-2 text-sm outline-none transition-colors font-sans-clean placeholder:text-neutral-400',
-          label: 'font-mono text-[11px] uppercase tracking-widest text-neutral-500 block mb-0.5',
-          select: 'w-full bg-transparent border-b border-neutral-300 focus:border-neutral-900 px-0 py-2 text-sm outline-none cursor-pointer font-sans-clean',
-          btn: 'w-full sm:w-auto bg-neutral-900 text-[#FAF9F6] hover:bg-neutral-800 text-xs tracking-[0.2em] uppercase font-medium px-10 py-3 transition-all duration-300'
+          input: 'w-full bg-transparent border-b border-neutral-300 focus:border-neutral-900 px-0 py-1.5 text-sm outline-none transition-colors font-sans-clean placeholder:text-neutral-400',
+          label: 'font-mono text-[10px] uppercase tracking-widest text-neutral-500 block mb-0.5',
+          select: 'w-full bg-transparent border-b border-neutral-300 focus:border-neutral-900 px-0 py-1.5 text-sm outline-none cursor-pointer font-sans-clean',
+          btn: 'w-full sm:w-auto bg-neutral-900 text-[#FAF9F6] hover:bg-neutral-800 text-xs tracking-[0.2em] uppercase font-medium px-8 py-2.5 transition-all duration-300'
         };
       case 'art-object':
         return {
@@ -85,21 +85,21 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
     <section
       id="quote"
       aria-label="Demande de devis et contact"
-      className={`min-h-screen lg:h-screen snap-start snap-always flex flex-col justify-center pt-20 pb-6 lg:pt-20 lg:pb-8 overflow-hidden ${styles.sectionBg}`}
+      className={`min-h-screen lg:h-screen snap-start snap-always flex flex-col justify-start lg:justify-center pt-20 pb-6 lg:pt-20 lg:pb-6 overflow-hidden ${styles.sectionBg}`}
     >
       <div className="max-w-5xl mx-auto w-full px-6 sm:px-12">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6">
-          <span className={`${styles.subtitleFont} block mb-2`}>
+        <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-5">
+          <span className={`${styles.subtitleFont} block mb-1.5`}>
             05 — Donnons vie à vos envies
           </span>
           <h2 className={`${styles.titleFont} leading-tight`}>
             Parlons de votre projet.
           </h2>
-          <p className="mt-2.5 text-xs sm:text-sm text-neutral-500 font-sans-clean leading-relaxed">
+          <p className="mt-1.5 text-xs sm:text-sm text-neutral-500 font-sans-clean leading-relaxed">
             Une idée, une envie ou un projet d’aménagement ? Notre équipe vous accompagne dans le choix des matières et des solutions adaptées à votre intérieur.
           </p>
-          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-mono text-[#896F4C]">
+          <div className="mt-2.5 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-mono text-[#896F4C]">
             <a href="tel:+212528230632" className="hover:underline flex items-center gap-1.5">
               <span>Tél : +212 (0) 5 28 23 06 32</span>
             </a>
@@ -138,7 +138,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-3">
                 {/* Row 1: Nom & Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
@@ -244,7 +244,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 </div>
 
                 {/* Privacy disclaimer & CTA */}
-                <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-current/10">
+                <div className="pt-2.5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-current/10">
                   <span className="text-[11px] text-neutral-500 font-sans-clean">
                     Données traitées sous strict secret professionnel.
                   </span>
