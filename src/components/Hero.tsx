@@ -47,8 +47,9 @@ export const Hero: React.FC<HeroProps> = ({ proposal, onExploreClick, onQuoteCli
     switch (proposal) {
       case 'editorial':
         return {
-          title: "L'art de l'espace.",
-          subtitle: "Inspiration by RA · Décoration · Design d'Intérieur · Ameublement",
+          title: "L’élégance prend matière.",
+          subtitle: "MATIÈRES • DÉCORATION • DESIGN D’INTÉRIEUR",
+          description: "Des matières d’exception, des détails raffinés et des solutions décoratives pour créer des intérieurs qui vous ressemblent.",
           titleClass: "font-serif-luxury text-5xl sm:text-7xl lg:text-8xl font-light tracking-tight text-white drop-shadow-sm",
           subClass: "font-sans-clean text-xs sm:text-sm tracking-[0.25em] uppercase text-neutral-200 font-light",
           overlayClass: "bg-black/40 backdrop-brightness-95",
@@ -181,10 +182,22 @@ export const Hero: React.FC<HeroProps> = ({ proposal, onExploreClick, onQuoteCli
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className={`mb-8 sm:mb-10 max-w-4xl leading-tight ${theme.titleClass}`}
+          className={`mb-5 sm:mb-6 max-w-4xl leading-tight ${theme.titleClass}`}
         >
           {theme.title}
         </motion.h1>
+
+        {/* Description */}
+        {'description' in theme && theme.description && (
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.42 }}
+            className="mb-8 sm:mb-10 max-w-2xl font-sans-clean text-sm sm:text-base text-neutral-200/90 font-light leading-relaxed"
+          >
+            {theme.description}
+          </motion.p>
+        )}
 
         {/* CTA Buttons */}
         <motion.div
@@ -198,14 +211,14 @@ export const Hero: React.FC<HeroProps> = ({ proposal, onExploreClick, onQuoteCli
             onClick={onExploreClick}
             className={`cursor-pointer ${theme.primaryBtn}`}
           >
-            Explorer les réalisations
+            Découvrir nos univers
           </button>
           <button
             id="hero-secondary-cta"
             onClick={onQuoteClick}
             className={`cursor-pointer ${theme.secondaryBtn}`}
           >
-            Demander un devis
+            Parlons de votre projet
           </button>
         </motion.div>
       </div>

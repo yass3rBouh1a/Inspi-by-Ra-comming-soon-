@@ -20,7 +20,7 @@ export const About: React.FC<AboutProps> = ({ proposal }) => {
           {/* Header Tag / Micro-metadata */}
           <div className="flex items-center justify-between border-b border-neutral-200 pb-6 mb-16 sm:mb-20">
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500">
-              01 — Philosophie & Manifeste
+              02 — Notre Philosophie
             </span>
             <span className="font-serif-luxury text-sm italic text-neutral-500">
               Maison fondée en {AGENCY_INFO.yearFounded}
@@ -51,13 +51,27 @@ export const About: React.FC<AboutProps> = ({ proposal }) => {
             </div>
 
             <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-8 lg:pb-6">
-              <div className="space-y-6">
+              <div className="space-y-5">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">
-                  L'Approche
+                  Notre Philosophie
                 </p>
                 <p className="font-sans-clean text-base leading-relaxed text-neutral-700 font-normal">
-                  {AGENCY_INFO.aboutBio}
+                  Chez Inspiration by RA, nous cultivons l’art de transformer les espaces à travers une sélection de matières, de textures et de finitions.
                 </p>
+                <p className="font-sans-clean text-base leading-relaxed text-neutral-700 font-normal">
+                  Du parquet aux habillages muraux, en passant par les papiers peints et les moulures, nous vous accompagnons dans la création d’intérieurs harmonieux, élégants et intemporels.
+                </p>
+                <p className="font-serif-luxury italic text-lg text-neutral-900">
+                  Notre ambition : donner vie à vos inspirations.
+                </p>
+                <div className="pt-2">
+                  <button
+                    onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                    className="cursor-pointer bg-neutral-900 text-[#FAF9F6] hover:bg-neutral-800 text-xs tracking-[0.2em] uppercase font-medium px-6 py-3.5 transition-all duration-300"
+                  >
+                    Découvrir notre univers
+                  </button>
+                </div>
               </div>
 
               <div className="pt-6 border-t border-neutral-200 space-y-3">

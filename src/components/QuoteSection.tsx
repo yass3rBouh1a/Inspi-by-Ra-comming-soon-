@@ -91,13 +91,13 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
           <span className={`${styles.subtitleFont} block mb-3`}>
-            04 — Consultation Confidentielle
+            05 — Donnons vie à vos envies
           </span>
           <h2 className={`${styles.titleFont} leading-tight`}>
-            Parlons de votre projet
+            Parlons de votre projet.
           </h2>
           <p className="mt-4 text-xs sm:text-sm text-neutral-500 font-sans-clean leading-relaxed">
-            Chaque collaboration débute par un échange confidentiel pour appréhender vos aspirations, vos espaces et la matérialité recherchée.
+            Une idée, une envie ou un projet d’aménagement ? Notre équipe vous accompagne dans le choix des matières et des solutions adaptées à votre intérieur.
           </p>
           <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-mono text-[#896F4C]">
             <a href="tel:+212528230632" className="hover:underline flex items-center gap-1.5">
@@ -143,7 +143,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
                     <label htmlFor="quote-name" className={styles.label}>
-                      Nom & Prénom *
+                      Nom et prénom *
                     </label>
                     <input
                       id="quote-name"
@@ -158,7 +158,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
 
                   <div>
                     <label htmlFor="quote-email" className={styles.label}>
-                      Adresse Email *
+                      Adresse e-mail *
                     </label>
                     <input
                       id="quote-email"
@@ -191,7 +191,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
 
                   <div>
                     <label htmlFor="quote-type" className={styles.label}>
-                      Nature du Projet *
+                      Type de projet *
                     </label>
                     <select
                       id="quote-type"
@@ -211,7 +211,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 {/* Row 3: Budget tier */}
                 <div>
                   <label htmlFor="quote-budget" className={styles.label}>
-                    Enveloppe Budgétaire Estimée
+                    Budget estimé
                   </label>
                   <select
                     id="quote-budget"
@@ -230,7 +230,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                 {/* Row 4: Message */}
                 <div>
                   <label htmlFor="quote-message" className={styles.label}>
-                    Détails du bien & Attentes particulières
+                    Parlez-nous de votre projet
                   </label>
                   <textarea
                     id="quote-message"
@@ -255,7 +255,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ proposal }) => {
                     disabled={isSubmitting}
                     className={`cursor-pointer group flex items-center justify-center gap-3 ${styles.btn}`}
                   >
-                    <span>{isSubmitting ? 'Transmission...' : 'Demander un devis'}</span>
+                    <span>{isSubmitting ? 'Transmission...' : 'Envoyer ma demande'}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </button>
                 </div>

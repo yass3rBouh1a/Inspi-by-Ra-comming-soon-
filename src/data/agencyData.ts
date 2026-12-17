@@ -15,10 +15,10 @@ export const AGENCY_INFO = {
   founder: 'Rachida Akherraz',
   founderRole: 'CEO & Designer',
   monogram: 'IN by RA',
-  tagline: 'décoration, design d\'intérieur, ameublement',
-  subtitle: 'Décoration · Design d\'Intérieur · Ameublement',
+  tagline: 'décoration, design d\'intérieur, aménagement',
+  subtitle: 'Décoration · Design d\'Intérieur · Aménagement',
   locations: 'Agadir · Marrakech · Casablanca · International',
-  address: 'NR 3 Rue Al Khansa, Cité Dakhla — Agadir, Maroc',
+  address: 'N° 3, rue Al Khansa, Cité Dakhla, Agadir, Maroc',
   officeAddress: 'Galerie Mamounia, Bureau 10, 1er étage, Immeuble C — Agadir 80000',
   email: 'inspirationbyra@gmail.com',
   website: 'www.inspirationbyra.ma',
@@ -43,11 +43,11 @@ export const AGENCY_INFO = {
   },
   overview: 'Un univers raffiné dédié à la décoration, au design d\'intérieur et à l\'ameublement. L\'association d\'une typographie moderne et d\'une signature manuscrite apporte une touche de créativité, de proximité et de personnalisation.',
   manifesto: {
-    editorial: '« Un univers raffiné dédié à la décoration, au design d’intérieur et à l’ameublement sur mesure. L’art du geste personnalisé. »',
+    editorial: '« Chaque matière raconte une histoire, chaque détail donne du caractère à votre intérieur. »',
     artObject: 'L’espace n’est pas un simple décor : c’est une œuvre sur mesure où design d’intérieur, textures nobles et mobilier exclusif dialoguent en harmonie.',
     quietLuxury: 'Une élégance discrète et intemporelle. Quand la justesse des proportions rencontre la haute facture de l’artisanat d’art.'
   },
-  aboutBio: 'Fondée et dirigée par Rachida Akherraz, Inspiration by RA réunit trois vocations complémentaires : la décoration subtile, le design d’intérieur sur mesure et l’ameublement de haute facture. Basée à Agadir et intervenant sur des résidences privées, villas de bord de mer et demeures de prestige au Maroc et à l’international, l’agence façonne des intérieurs où chaque volume, chaque matière et chaque pièce de mobilier racontent une histoire d’émotion et de sur-mesure.'
+  aboutBio: 'Chez Inspiration by RA, nous cultivons l’art de transformer les espaces à travers une sélection de matières, de textures et de finitions.'
 };
 
 export const HERO_VIDEO = {
@@ -121,35 +121,43 @@ export const PROJECTS: ProjectItem[] = [
 export const SERVICES: ServiceItem[] = [
   {
     number: '01',
-    title: 'Design d’Intérieur & Architecture Spatiale',
-    shortDesc: 'Repenser les volumes, fluidifier les circulations et magnifier la lumière naturelle de votre demeure.',
-    fullDesc: 'Du plan directeur aux détails d’exécution les plus minutieux, nous concevons des espaces harmonieux où chaque ligne répond à une intention architecturale précise. Études de faisabilité, plans techniques, modélisations 3D immersives et optimisation complète des volumes.',
+    title: 'Parquets',
+    shortDesc: 'Apportez chaleur, authenticité et élégance à vos espaces grâce à une sélection de revêtements de sol aux textures et finitions raffinées.',
+    fullDesc: 'Apportez chaleur, authenticité et élégance à vos espaces grâce à une sélection de revêtements de sol aux textures et finitions raffinées.',
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
-    deliverables: ['Études d’avant-projet & rendus 3D photoréalistes', 'Plans techniques d’agencement & cloisons', 'Mise en lumière & scénographie des flux']
+    deliverables: ['Chêne massif & contrecollé', 'Finitions brossées & huilées', 'Pose traditionnelle & sur mesure']
   },
   {
     number: '02',
-    title: 'Décoration & Curation de Matières',
-    shortDesc: 'Palettes chromatiques sensibles, étoffes de maisons d’exception, luminaires sculpturaux et objets d’art.',
-    fullDesc: 'La décoration selon Inspiration by RA est un art du subtil : marier la douceur d’un lin lavé à la force brute d’une chaux ferrée, composer un dialogue intime entre luminaires vintage de collection, pièces contemporaines et œuvres d’art soigneusement choisies.',
+    title: 'Papiers peints',
+    shortDesc: 'Transformez vos murs avec des motifs, des couleurs et des textures qui révèlent la personnalité de chaque intérieur.',
+    fullDesc: 'Transformez vos murs avec des motifs, des couleurs et des textures qui révèlent la personnalité de chaque intérieur.',
     image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85',
-    deliverables: ['Planches d’ambiance & harmonies de matières', 'Curation de textiles d’éditeurs & rideaux sur mesure', 'Sélection d’œuvres d’art & luminaires de collection']
+    deliverables: ['Éditions panoramiques', 'Textures naturelles & textiles', 'Pose haute précision']
   },
   {
     number: '03',
-    title: 'Ameublement & Mobilier sur Mesure',
-    shortDesc: 'Dessin de pièces exclusives, ébénisterie d’art, marbrerie et sélection de grands designers.',
-    fullDesc: 'Parce qu’un intérieur haut de gamme exige des créations qui n’existent nulle part ailleurs, nous dessinons du mobilier exclusif : tables de banquet en travertin sculpté, canapés aux proportions parfaites, bibliothèques monumentales en noyer et agencements de dressing d’art.',
-    image: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1200&q=85',
-    deliverables: ['Dessin & plans d’ébénisterie sur mesure', 'Sélection de marbres & bois nobles en carrière', 'Collaboration avec compagnons du devoir & artisans d’art']
+    title: 'Moulures décoratives',
+    shortDesc: 'Sublimez vos murs et plafonds avec des détails architecturaux qui allient caractère et raffinement.',
+    fullDesc: 'Sublimez vos murs et plafonds avec des détails architecturaux qui allient caractère et raffinement.',
+    image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85',
+    deliverables: ['Corniches & cimaises', 'Soubassements sculptés', 'Finitions architecturales']
   },
   {
     number: '04',
-    title: 'Direction de Projet Clé en Main',
-    shortDesc: 'Accompagnement intégral du premier croquis jusqu’à l’installation finale de vos espaces de vie.',
-    fullDesc: 'Nous orchestrons l’intégralité de votre projet avec une exigence absolue de confidentialité et de rigueur. Sélection des entreprises qualifiées, gestion des plannings, contrôle continu des finitions et mise en scène finale jusque dans le moindre détail.',
+    title: 'Habillages muraux',
+    shortDesc: 'Donnez du relief et de la profondeur à vos espaces grâce à des solutions décoratives contemporaines et élégantes.',
+    fullDesc: 'Donnez du relief et de la profondeur à vos espaces grâce à des solutions décoratives contemporaines et élégantes.',
+    image: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1200&q=85',
+    deliverables: ['Panneaux acoustiques & bois', 'Revêtements minéraux', 'Reliefs sur mesure']
+  },
+  {
+    number: '05',
+    title: 'Design d’intérieur',
+    shortDesc: 'Imaginez des espaces harmonieux où chaque matière, chaque couleur et chaque détail trouve naturellement sa place.',
+    fullDesc: 'Imaginez des espaces harmonieux où chaque matière, chaque couleur et chaque détail trouve naturellement sa place.',
     image: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=85',
-    deliverables: ['Ordonnancement & pilotage de chantier d’art', 'Contrôle qualité & respect des délais', 'Installation, aménagement & mise en scène finale']
+    deliverables: ['Conception & modélisation 3D', 'Curation de matières & couleurs', 'Accompagnement complet']
   }
 ];
 

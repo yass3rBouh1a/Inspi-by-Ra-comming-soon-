@@ -25,14 +25,14 @@ export const Services: React.FC<ServicesProps> = ({ proposal, onSelectService })
           <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neutral-300 pb-8 mb-16">
             <div>
               <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 block mb-2">
-                02 — Domaines d’Intervention
+                03 — Des matières qui font la différence
               </span>
               <h2 className="font-serif-luxury text-4xl sm:text-5xl font-light tracking-tight text-neutral-900">
-                Nos Métiers & Savoir-Faire
+                Nos métiers & savoir-faire
               </h2>
             </div>
             <p className="font-sans-clean text-xs sm:text-sm text-neutral-500 max-w-sm mt-4 sm:mt-0 font-normal">
-              Une direction globale de l’esquisse architecturale jusqu’à la dernière pièce de collection.
+              Une approche où l’esthétique, la qualité et le souci du détail se rencontrent.
             </p>
           </div>
 

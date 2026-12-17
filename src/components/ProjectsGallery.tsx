@@ -46,11 +46,15 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-neutral-300 pb-8 mb-12">
             <div>
               <span className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 block mb-2">
-                03 — Portfolio d'Architecture
+                04 — De l’inspiration à la réalité
               </span>
               <h2 className="font-serif-luxury text-4xl sm:text-6xl font-light tracking-tight text-neutral-900">
-                Sélection de Réalisations
+                Sélection de réalisations
               </h2>
+              <p className="mt-4 font-sans-clean text-sm text-neutral-600 max-w-xl">
+                <span className="font-medium text-neutral-900">Un intérieur élégant et chaleureux :</span>{' '}
+                Un équilibre subtil entre matières naturelles, textures modernes et détails raffinés.
+              </p>
             </div>
             <div className="flex items-center gap-4 mt-6 md:mt-0">
               <span className="text-xs font-mono text-neutral-400">
@@ -137,10 +141,9 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
 
                     <button
                       onClick={() => onSelectProject(activeProject)}
-                      className="mt-6 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-neutral-600 transition-colors"
+                      className="mt-6 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-neutral-600 transition-colors cursor-pointer"
                     >
-                      <span>Voir la fiche détaillée</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <span>Découvrir la réalisation →</span>
                     </button>
                   </div>
                 </div>

@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ proposal }) => {
           <div className="md:col-span-5 space-y-5">
             <BrandLogo variant="light" size="lg" withTagline={true} />
             <p className={styles.mutedText}>
-              Maison d’art dédiée à la décoration, au design d’intérieur et à l’ameublement de haute facture. Créations résidentielles confidentielles et mobilier d'exception.
+              Maison dédiée à la décoration, au design d’intérieur et à l’ameublement de haute facture. Créations résidentielles confidentielles et mobilier d’exception.
             </p>
             <div className="pt-2">
               <BrandSeal size={96} variant="slate" interactive={true} />
@@ -70,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({ proposal }) => {
           {/* Coordinates & Founder */}
           <div className="md:col-span-4 space-y-3">
             <span className="font-mono text-xs uppercase tracking-widest opacity-40 block mb-2">
-              Direction & Showroom
+              Adresse & Contact
             </span>
             <p className="text-sm font-sans-clean font-medium text-amber-200/90">
               {AGENCY_INFO.founder} — <span className="font-normal opacity-80">{AGENCY_INFO.founderRole}</span>
@@ -100,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ proposal }) => {
           {/* Socials & Studio links */}
           <div className="md:col-span-3 space-y-3">
             <span className="font-mono text-xs uppercase tracking-widest opacity-40 block mb-2">
-              Présence & Réseaux
+              Réseaux sociaux
             </span>
             <ul className="space-y-2">
               <li>
@@ -110,7 +110,7 @@ export const Footer: React.FC<FooterProps> = ({ proposal }) => {
                   rel="noreferrer"
                   className={styles.link}
                 >
-                  Instagram : @{AGENCY_INFO.instagram}
+                  @Inspiration-by-ra
                 </a>
               </li>
               <li>
@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({ proposal }) => {
         {/* Bottom row: Copyright & Back to Top */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className={styles.mutedText}>
-            © {new Date().getFullYear()} {AGENCY_INFO.name} ({AGENCY_INFO.tagline}). Tous droits réservés.
+            © 2026 Inspiration by RA. Tous droits réservés.
           </p>
 
           <button
